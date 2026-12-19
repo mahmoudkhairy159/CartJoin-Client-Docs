@@ -72,5 +72,25 @@ for(const [surface,s] of Object.entries(inventory.surfaces))for(const route of s
 }
 const old=/(MENT ARP|Plakment|10\.22\.3\.81|agency-erp|SUPER_ADMIN|BUSINESS_DEVELOPMENT)/i;
 for(const file of [...files,...walk(path.join(root,'app')),...walk(path.join(root,'lib')),...walk(path.join(root,'components'))].filter(p=>/\.(tsx?|css|mdx)$/.test(p)))if(old.test(fs.readFileSync(file,'utf8')))errors.push(`ERP residue in ${file}`);
+// Keep the repository overview in sync with the same sources CI validates.
+const guideCount = [...pages].filter(slug => slug.startsWith('en/features/') && !slug.endsWith('/index')).length;
+const videos = walk(path.join(root, 'public/videos')).filter(file => file.endsWith('.mp4')).length;
+const summary = [
+  '<!-- coverage:start -->',
+  `- **${files.length} MDX pages** across English and Arabic, including ${guideCount} capability guides per language.`,
+  `- **${Object.keys(tours).length} interactive tours**, ${videos} video files and ${diagramCount} Mermaid diagram blocks.`,
+  '<!-- coverage:end -->',
+].join('\n');
+const readme = fs.readFileSync('README.md', 'utf8').replaceAll('\r\n', '\n');
+const current = readme.match(/<!-- coverage:start -->[\s\S]*?<!-- coverage:end -->/);
+if (!current) {
+  errors.push('Missing README coverage markers.');
+} else if (current[0] !== summary) {
+  if (!process.argv.includes('--write-summary')) {
+    errors.push('README coverage changed. Run node scripts/check-docs.mjs --write-summary.');
+  } else if (!errors.length) {
+    fs.writeFileSync('README.md', readme.replace(current[0], summary));
+  }
+}
 if(errors.length){console.error(errors.join('\n'));process.exit(1);}
 console.log(`Verified ${files.length} pages, ${diagramCount} diagram blocks, ${Object.keys(tours).length} interactive tours, bilingual video captions, language parity, feature sections, links, screenshots and ${Object.values(inventory.surfaces).reduce((n,s)=>n+s.root_routes.length,0)} frontend route entries. Rendering and playback are checked in the browser.`);

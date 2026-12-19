@@ -1,20 +1,32 @@
 # CartJoin Client Docs
 
-English and Arabic user documentation for the CartJoin multitenant marketplace. The guides explain each dashboard’s capabilities, business rules, data flows and restrictions.
+[![Guide checks](https://github.com/mahmoudkhairy159/CartJoin-Client-Docs/actions/workflows/guides.yml/badge.svg?branch=master)](https://github.com/mahmoudkhairy159/CartJoin-Client-Docs/actions/workflows/guides.yml)
 
-Built with **Next.js, React, Fumadocs, MDX and Mermaid**, with right-to-left support for Arabic.
+CartJoin guides show customers, vendors, store operators and platform administrators how to use the marketplace in English and Arabic. The site uses **Next.js, React, Fumadocs, MDX and Mermaid** with right-to-left navigation for Arabic.
 
-![CartJoin documentation preview](evidence/template-homepage.webp)
+[English introduction](content/docs/en/start.mdx) · [ابدأ هنا](content/docs/ar/start.mdx) · [Laravel API](https://github.com/mahmoudkhairy159/CartJoin-Backend) · [Angular storefront](https://github.com/mahmoudkhairy159/CartJoin-Storefront-Frontend)
 
-## Included
+## Follow a checkout in both languages
 
-- Eight planning pages per language for Store/Marketplace priorities, business rules, central customer identity, billing and release gates. Planning is separate from shipped capabilities.
-- Four role handbooks: platform admin, tenant operator, vendor and customer.
-- 49 capability guides per language covering steps, rules, data flow and troubleshooting.
-- 236 documentation pages across English and Arabic.
-- Bilingual reviewed dashboard captures, including billing, merchant applications, test payment outcomes and tenant/vendor carrier labels and document expiry/review with interactive explanations and enlargement.
-- 108 short screenshot-based video files with English/Arabic captions and transcripts.
-- 32 diagram blocks explaining business flows and relationships.
+The customer chooses one delivery option. Vendors can ship their parcels separately, while the customer pays a single invoice.
+
+| [Checkout guide in English](content/docs/en/features/checkout.mdx) | [دليل إتمام الطلب بالعربية](content/docs/ar/features/checkout.mdx) |
+| --- | --- |
+| ![Delivery and pickup choices in English](public/screenshots/checkout-delivery-quote-en.webp) | ![خيارات التوصيل والاستلام بالعربية](public/screenshots/checkout-delivery-quote-ar.webp) |
+
+Follow the [order split](content/docs/en/features/orders.mdx), [invoice](content/docs/en/features/invoices.mdx) and [payment](content/docs/en/features/payments.mdx), or see how the [checkout service](https://github.com/mahmoudkhairy159/CartJoin-Backend/blob/master/Modules/Invoice/App/Services/CheckoutService.php) records the transaction.
+
+## Coverage
+
+<!-- coverage:start -->
+- **260 MDX pages** across English and Arabic, including 59 capability guides per language.
+- **108 interactive tours**, 168 video files and 60 Mermaid diagram blocks.
+<!-- coverage:end -->
+
+The page total includes role handbooks, indexes, source evidence and planning material. The [roadmap](content/docs/en/roadmap/index.mdx) distinguishes plans from released functionality.
+
+- Localized dashboard captures with interactive explanations and magnification.
+- Screenshot tours with captions and transcripts in both languages.
 - Marketplace service policies, acceptance, cases, review and appeal, with separate tenant, vendor and platform walkthroughs.
 - Product publication review, correction, resubmission, withdrawal and tenant import reports, with three role-specific interactive tours.
 - Packing allocations, explicit confirmation/reopen/void, safe empty parcels and read-only platform oversight, with an EN/AR interactive walkthrough. Packing is separate from dispatch, delivery and payment.
@@ -66,7 +78,9 @@ With a docs server running on port 3100:
 node scripts/check-rendered-routes.mjs
 ```
 
-Checks cover language parity, guide structure, links, screenshots, captions, tours and route coverage. They do not run backend or dashboard application test suites.
+The [guide workflow](.github/workflows/guides.yml) runs `node scripts/check-docs.mjs` with Node 24. It checks language parity, guide structure, links, screenshots, captions, tours and route coverage without installing application dependencies. Rendering, playback and application tests run separately.
+
+After adding or removing guides, videos, tours or diagrams, run `node scripts/check-docs.mjs --write-summary` to refresh the coverage figures above.
 
 The build includes screenshots, videos, captions and Next.js static assets in `.next/standalone`. Deploy this complete directory and start its server. For example, from the repository root in PowerShell:
 
@@ -97,7 +111,7 @@ Generate media before starting the production server so its asset inventory incl
 1. Review changes in the relevant CartJoin source repository and dashboard.
 2. Update English and Arabic together. Distinguish observed behavior from planned or unverified behavior.
 3. Refresh affected screenshots, explanations and videos. Keep credentials, payment secrets and unrelated personal records out of captures.
-4. Run the documentation checks and inspect both languages in the browser.
+4. Update the coverage summary if needed, run the checks and inspect both languages in the browser.
 
 MDX links use canonical language-root paths such as `/en/workflows/commerce`; the app adds `/docs`. Run `python scripts/canonicalize-links.py` to normalize generated guide links.
 
