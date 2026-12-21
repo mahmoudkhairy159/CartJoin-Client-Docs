@@ -2,7 +2,7 @@ import { basePath } from './shared';
 import { source } from './source';
 
 export function docsUrl(path: string): string {
-  const origin = process.env.DOCS_PUBLIC_ORIGIN || 'https://platform-cart-join.mahmoud-khairy.com';
+  const origin = process.env.DOCS_PUBLIC_ORIGIN || 'https://platform.cartjoin.com';
   return new URL(basePath + path, origin).href;
 }
 
