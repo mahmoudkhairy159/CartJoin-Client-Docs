@@ -4,6 +4,8 @@
 
 CartJoin guides show customers, vendors, store operators and platform administrators how to use the marketplace in English and Arabic. The site uses **Next.js, React, Fumadocs, MDX and Mermaid** with right-to-left navigation for Arabic.
 
+[Storefront](https://cartjoin.com) · [Merchant platform](https://platform.cartjoin.com/)
+
 [English introduction](content/docs/en/start.mdx) · [ابدأ هنا](content/docs/ar/start.mdx) · [Laravel API](https://github.com/mahmoudkhairy159/CartJoin-Backend) · [Angular storefront](https://github.com/mahmoudkhairy159/CartJoin-Storefront-Frontend)
 
 ## Follow a checkout in both languages
