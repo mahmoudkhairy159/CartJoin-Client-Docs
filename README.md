@@ -80,6 +80,8 @@ With a docs server running on port 3100:
 node scripts/check-rendered-routes.mjs
 ```
 
+This fetches the English and Arabic homepages and every MDX page, then checks their internal guide links. Set `DOCS_BASE_URL` to the server origin if its port differs. Set `DOCS_ROUTE_REPORT` to a local JSON path to keep the recorded report unchanged.
+
 The [guide workflow](.github/workflows/guides.yml) runs `node scripts/check-docs.mjs` with Node 24. It checks language parity, guide structure, links, screenshots, captions, tours and route coverage without installing application dependencies. Rendering, playback and application tests run separately.
 
 After adding or removing guides, videos, tours or diagrams, run `node scripts/check-docs.mjs --write-summary` to refresh the coverage figures above.
@@ -121,9 +123,11 @@ Role selection filters documentation navigation; it does not implement applicati
 
 ### Source evidence
 
-`scripts/source-inventory.py` expects sibling repositories named `CartJoin-Backend`, `CartJoin-Admin-Dashboard-Frontend`, `CartJoin-Tenant-Dashboard-Frontend`, `CartJoin-Vendor-Dashboard-Frontend` and `CartJoin-Storefront-Frontend`. These are not required to run the docs app.
+Run `python scripts/source-inventory.py --check` to check current Angular entry routes and customer account routes against the feature map and English and Arabic guide files. This reads the four frontend checkouts and leaves the recorded evidence and guides untouched.
 
-The extraction script rewrites generated source appendices and route/coverage sections. Review its diff and preserve authored additions. `evidence/source-inventory.json` records reviewed versions; a source commit does not establish deployment parity.
+Keep `CartJoin-Admin-Dashboard-Frontend`, `CartJoin-Tenant-Dashboard-Frontend`, `CartJoin-Vendor-Dashboard-Frontend` and `CartJoin-Storefront-Frontend` beside this repository. If the storefront folder is named `CartJoin-Customer-Frontend`, the script uses it when the canonical folder is absent. The inventory always records `CartJoin-Storefront-Frontend`. Running the docs app itself requires no sibling checkouts.
+
+To refresh evidence, also check out `CartJoin-Backend` and `CartJoin-Platform-Frontend` alongside the frontends. Use `python scripts/source-inventory.py --inventory-only` to replace only `evidence/source-inventory.json`. Running the script without flags also rewrites source appendices, route tables and coverage sections. Review the diff and preserve authored additions. Recorded commits identify the source reviewed and do not establish what is deployed.
 
 ### Screenshots and videos
 

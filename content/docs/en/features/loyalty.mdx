@@ -9,7 +9,13 @@ roles: ["ADMIN", "CUSTOMER", "TENANT"]
 
 Tenant operators review the program, tiers, accounts, adjustments and reports. Customers open Account → Loyalty to inspect points and expiries, preview redemption, then apply the current allowed value in the cart.
 
-In the Admin Dashboard, open Loyalty Overview to review outstanding, reserved, available, and negative points. Select a store in the dashboard header to scope the report. Use the table pager to browse tenants. The summary cards cover all stores in the selected scope across every page.
+In the Admin Dashboard, open Loyalty liability to review outstanding, reserved, available, and negative points. Select a store in the dashboard header to scope the report. Use the table pager to browse tenants. The summary cards cover all stores in the selected scope across every page.
+
+### Check balances for a store
+
+Open **Loyalty → Loyalty reconciliation** with permission to run a check. Select a store and check its name in the confirmation dialog. To check all stores, clear the store selector in the dashboard header, choose **Every store** and acknowledge the scope. This includes every store with a loyalty program.
+
+Confirm once. Expand **Per-tenant results** to see the job IDs. Select **Refresh status** beside a job to check its progress. A blank mismatch count means the result is still unknown. Open **Loyalty risk alerts** to investigate differences for the same store.
 
 <SystemTour tour="feature-loyalty" compact />
 
@@ -62,7 +68,7 @@ Automatic processing makes at most five attempts for unchanged facts. New eviden
 
 ## For platform operators
 
-Open **Loyalty → Reconciliation** to queue the balance check and refresh a store’s run status. It compares posted points, ledger entries, lots, and reservations. **Loyalty → Risk alerts** shows accounting discrepancies, constrained refund reversals, and patterns flagged by thresholds. Staff with both loyalty reconciliation and risk-monitor permissions can start an investigation or close an alert with a reason. A balance check only clears account discrepancy alerts whose totals now agree.
+Open **Loyalty → Loyalty reconciliation** to queue the balance check and refresh a store’s run status. It compares posted points, ledger entries, lots, and reservations. **Loyalty → Risk alerts** shows accounting discrepancies, constrained refund reversals, and patterns flagged by thresholds. Staff with both loyalty reconciliation and risk-monitor permissions can start an investigation or close an alert with a reason. A balance check only clears account discrepancy alerts whose totals now agree.
 
 Cancelling a funded order can restore points already consumed, even if there is no cash to refund. A received return of a line fully funded by loyalty can settle the points separately from monetary refunds. Checks retain a restoration record even when a partial return rounds to zero points.
 
