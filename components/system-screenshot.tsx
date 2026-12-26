@@ -3,6 +3,7 @@
 import { Dialog } from '@base-ui/react/dialog';
 import { Icon } from '@/components/icon';
 import { AppImage } from '@/components/app-image';
+import { ScreenshotDialog } from '@/components/screenshot-dialog';
 import { usePathname } from 'next/navigation';
 import { guideLanguage } from '@/lib/guide-language';
 import screenshotSizes from '@/content/screenshot-sizes.json';
@@ -22,11 +23,10 @@ export function SystemScreenshot({ src, alt }: { src: string; alt: string }) {
         </Dialog.Trigger>
         <figcaption>{alt}</figcaption>
       </figure>
-      <Dialog.Portal><Dialog.Backdrop className="tour-modal-backdrop" /><Dialog.Popup className="tour-modal" lang={lang} dir={arabic ? 'rtl' : 'ltr'}>
-        <div className="tour-modal-heading"><Dialog.Title>{alt}</Dialog.Title><Dialog.Close className="guide-button is-icon" aria-label={arabic ? 'إغلاق الصورة' : 'Close screenshot'}><Icon name="close" size={20} /></Dialog.Close></div>
-        <Dialog.Description className="tour-modal-description">{arabic ? 'صورة من النظام التجريبي. يمكنك التمرير لفحص التفاصيل' : 'Captured from the demo system. Scroll to inspect the details'}</Dialog.Description>
-        <div className="tour-modal-image-scroll" dir="ltr"><AppImage className="screenshot-full" src={src} alt={alt} width={dimensions?.width} height={dimensions?.height} sizes={dimensions ? `${dimensions.width}px` : '100vw'} priority /></div>
-      </Dialog.Popup></Dialog.Portal>
+      <ScreenshotDialog lang={lang} title={alt}
+        description={arabic ? 'صورة من النظام التجريبي. يمكنك التمرير لفحص التفاصيل' : 'Captured from the demo system. Scroll to inspect the details'}>
+        <AppImage className="screenshot-full" src={src} alt={alt} width={dimensions?.width} height={dimensions?.height} sizes={dimensions ? `${dimensions.width}px` : '100vw'} priority />
+      </ScreenshotDialog>
     </Dialog.Root>
   );
 }

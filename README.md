@@ -100,6 +100,8 @@ node scripts/check-rendered-routes.mjs
 
 This fetches the English and Arabic homepages and every MDX page, then checks their internal guide links. Set `DOCS_BASE_URL` to the server origin if its port differs. Set `DOCS_ROUTE_REPORT` to a local JSON path to keep the recorded report unchanged.
 
+For changes to the screenshot viewer, run `node --test scripts/check-tour-viewer.cjs` against the running site. The browser checks use the same `DOCS_BASE_URL`. They require Playwright and Chromium in the test environment. To reuse an existing Playwright installation, set `NODE_PATH` to its `node_modules` directory. Set `PLAYWRIGHT_CHANNEL=chrome` to run with installed Chrome. The checks cover English and Arabic callouts, keyboard navigation, focus restoration and small viewports with normal and reduced motion.
+
 The [guide workflow](.github/workflows/guides.yml) runs `node scripts/check-docs.mjs` with Node 24. It checks language parity, guide structure, links, screenshots, captions, tours and route coverage without installing application dependencies. Rendering, playback and application tests run separately.
 
 After adding or removing guides, videos, tours or diagrams, run `node scripts/check-docs.mjs --write-summary` to refresh the coverage figures above.

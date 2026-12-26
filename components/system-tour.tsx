@@ -3,6 +3,7 @@
 import { Dialog } from '@base-ui/react/dialog';
 import { Icon } from '@/components/icon';
 import { AppImage } from '@/components/app-image';
+import { ScreenshotDialog } from '@/components/screenshot-dialog';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -17,6 +18,10 @@ type Tour = { title: Copy; intro: Copy; video: boolean; localizedVideo?: boolean
 const tours: Record<string, Tour> = tourData;
 const sizes: Record<string, { width: number; height: number }> = screenshotSizes;
 
+function revealMarker(marker: HTMLButtonElement | null) {
+  marker?.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+}
+
 export function SystemTour({ tour, compact = false, startAt = 0, anchor = 'screen-guide' }: { tour: string; compact?: boolean; startAt?: number; anchor?: string }) {
   const data = tours[tour];
   const featureTour = tour.startsWith('feature-');
@@ -24,7 +29,6 @@ export function SystemTour({ tour, compact = false, startAt = 0, anchor = 'scree
   const lang = guideLanguage(pathname);
   const arabic = lang === 'ar';
   const [selected, setSelected] = useState(() => Math.min(Math.max(startAt, 0), (data?.steps.length ?? 1) - 1));
-  const [expanded, setExpanded] = useState(false);
   if (!data) return null;
   const step = data.steps[selected];
   const stepLabel = arabic ? 'الخطوة' : 'Step';
@@ -41,29 +45,51 @@ export function SystemTour({ tour, compact = false, startAt = 0, anchor = 'scree
   const enlargeLabel = `${arabic ? 'تكبير الصورة' : 'Enlarge screenshot'}: ${imageAlt}`;
   const focusStyle = { left: `${focus[0]}%`, top: `${focus[1]}%`, width: `${focus[2]}%`, height: `${focus[3]}%` };
 
-  function markers() {
+  function markers(enlarged = false) {
     return data.steps.map((item, index) => localizedImage(item) === localizedImage(step) && (
-      <button key={index} type="button" className="tour-marker" data-active={selected === index}
+      <button key={index} type="button" className="tour-marker"
+        ref={enlarged && selected === index ? revealMarker : undefined}
         style={{ left: `${localizedFocus(item)[0] + localizedFocus(item)[2] / 2}%`, top: `${localizedFocus(item)[1] + localizedFocus(item)[3] / 2}%` }}
         aria-label={`${stepLabel} ${index + 1}: ${item.title[lang]}`} aria-pressed={selected === index}
         onClick={() => setSelected(index)}><bdi dir="ltr">{index + 1}</bdi></button>
     ));
   }
 
+  // Keep keyboard focus on a pager button when its action becomes unavailable.
+  const last = data.steps.length - 1;
+  const controls = (
+    <div className="tour-controls">
+      <button type="button" className="guide-button" aria-disabled={selected === 0}
+        onClick={() => selected > 0 && setSelected(selected - 1)}>
+        <Icon name="arrow-left" />{arabic ? 'السابق' : 'Previous'}
+      </button>
+      <bdi dir="ltr">{selected + 1} / {data.steps.length}</bdi>
+      <button type="button" className="guide-button" aria-disabled={selected === last}
+        onClick={() => selected < last && setSelected(selected + 1)}>
+        {arabic ? 'التالي' : 'Next'}<Icon name="arrow-right" />
+      </button>
+    </div>
+  );
+
   return (
     <section id={featureTour ? anchor : undefined} className={`system-tour not-prose${compact ? ' is-compact' : ''}${featureTour ? ' is-feature' : ''}`} aria-label={data.title[lang]}>
       <header className="tour-heading"><span className="tour-label">{arabic ? 'جولة على الشاشة' : 'Screen tour'}</span><h3>{data.title[lang]}</h3><p>{data.intro[lang]}</p></header>
-      <Dialog.Root open={expanded} onOpenChange={setExpanded}>
+      <Dialog.Root>
         <div className="tour-layout">
           <div className="tour-visual">
             <div className="tour-image-stage" dir="ltr">
-              <button className="tour-image-button" type="button" onClick={() => setExpanded(true)} aria-label={enlargeLabel}>
+              <Dialog.Trigger className="tour-image-button" aria-label={enlargeLabel}>
                 <AppImage src={src} alt={imageAlt} width={dimensions?.width} height={dimensions?.height} sizes="(max-width: 768px) 100vw, 760px" />
-              </button>
+              </Dialog.Trigger>
               <div className="tour-focus" style={focusStyle} aria-hidden />
               {markers()}
             </div>
-            <div className="tour-image-toolbar"><span>{arabic ? 'صورة من النظام التجريبي' : 'Demo system screenshot'}</span><button type="button" className="guide-button is-ghost" onClick={() => setExpanded(true)} aria-label={enlargeLabel}><Icon name="fullscreen" />{arabic ? 'تكبير' : 'Enlarge'}</button></div>
+            <div className="tour-image-toolbar">
+              <span>{arabic ? 'صورة من النظام التجريبي' : 'Demo system screenshot'}</span>
+              <Dialog.Trigger className="guide-button is-ghost" aria-label={enlargeLabel}>
+                <Icon name="fullscreen" />{arabic ? 'تكبير' : 'Enlarge'}
+              </Dialog.Trigger>
+            </div>
           </div>
           <div className="tour-steps" role="group" aria-label={arabic ? 'خطوات الشرح' : 'Tour steps'}>
             {data.steps.map((item, index) => <button type="button" key={index} className="guide-choice tour-step" aria-current={index === selected ? 'step' : undefined} onClick={() => setSelected(index)}>
@@ -72,16 +98,14 @@ export function SystemTour({ tour, compact = false, startAt = 0, anchor = 'scree
           </div>
         </div>
         <div className="tour-current" aria-live="polite"><p><strong>{step.title[lang]}</strong> {step.body[lang]}</p><Link href={guideHref}>{onFeaturePage ? (arabic ? 'راجع القيود والقرارات' : 'Review restrictions and decisions') : (arabic ? 'اقرأ الشرح والخطوات' : 'Read the steps and rules')}<Icon name="arrow-right" /></Link></div>
-        <div className="tour-controls"><button type="button" className="guide-button" disabled={selected === 0} onClick={() => setSelected(selected - 1)}><Icon name="arrow-left" />{arabic ? 'السابق' : 'Previous'}</button><span><bdi dir="ltr">{selected + 1} / {data.steps.length}</bdi></span><button type="button" className="guide-button" disabled={selected === data.steps.length - 1} onClick={() => setSelected(selected + 1)}>{arabic ? 'التالي' : 'Next'}<Icon name="arrow-right" /></button></div>
-        <Dialog.Portal>
-          <Dialog.Backdrop className="tour-modal-backdrop" />
-          <Dialog.Popup className="tour-modal" lang={lang} dir={arabic ? 'rtl' : 'ltr'}>
-            <div className="tour-modal-heading"><Dialog.Title>{step.title[lang]}</Dialog.Title><Dialog.Close className="guide-button is-icon" aria-label={arabic ? 'إغلاق الصورة' : 'Close screenshot'}><Icon name="close" size={20} /></Dialog.Close></div>
-            <Dialog.Description className="tour-modal-description">{step.body[lang]}</Dialog.Description>
-            <div className="tour-modal-image-scroll"><div className="tour-image-stage" dir="ltr"><AppImage src={src} alt={imageAlt} width={dimensions?.width} height={dimensions?.height} sizes="(max-width: 960px) 960px, 100vw" priority /><div className="tour-focus" style={focusStyle} aria-hidden />{markers()}</div></div>
-            <div className="tour-controls"><button type="button" className="guide-button" disabled={selected === 0} onClick={() => setSelected(selected - 1)}>{arabic ? 'السابق' : 'Previous'}</button><span><bdi dir="ltr">{selected + 1} / {data.steps.length}</bdi></span><button type="button" className="guide-button" disabled={selected === data.steps.length - 1} onClick={() => setSelected(selected + 1)}>{arabic ? 'التالي' : 'Next'}</button></div>
-          </Dialog.Popup>
-        </Dialog.Portal>
+        {controls}
+        <ScreenshotDialog lang={lang} title={step.title[lang]} description={step.body[lang]} controls={controls}>
+          <div className="tour-image-stage">
+            <AppImage src={src} alt={imageAlt} width={dimensions?.width} height={dimensions?.height} sizes="(max-width: 960px) 960px, 100vw" priority />
+            <div className="tour-focus" style={focusStyle} aria-hidden />
+            {markers(true)}
+          </div>
+        </ScreenshotDialog>
       </Dialog.Root>
       {data.video && <details className="guide-disclosure tour-video"><summary><Icon name="play-circle" size={20} /><span>{arabic ? `شاهد جولة قصيرة — ${duration} ثانية` : `Watch the short tour — ${duration} seconds`}</span></summary>
         <p>{arabic ? 'جولة صامتة من صور النظام مع شرح بالعربية والإنجليزية. استخدم زر الترجمة في المشغل. هذه ليست عملية شراء أو تعديل حية.' : 'A silent screenshot tour with English and Arabic captions. Use the player’s captions control. It illustrates the interface rather than executing a live transaction.'}</p>
