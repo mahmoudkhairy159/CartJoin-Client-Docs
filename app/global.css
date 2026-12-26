@@ -628,7 +628,6 @@ a.guide-card:hover .role-card-footer .guide-icon { color: var(--cj-accent-text);
 .app-skeleton-grid { display: grid; gap: var(--cj-space-3); grid-template-columns: repeat(var(--skeleton-columns, 1), minmax(0, 1fr)); }
 .app-skeleton-grid > span { block-size: 0.875rem; border-radius: var(--cj-radius-xs); background: var(--cj-sunken); }
 .app-skeleton--text .app-skeleton-grid:last-child span { inline-size: 74%; }
-.app-skeleton--avatar .app-skeleton-grid > span { inline-size: 2rem; block-size: 2rem; border-radius: 50%; }
 .app-skeleton--card .app-skeleton-grid > span { block-size: 8rem; border-radius: var(--cj-radius-md); }
 .app-skeleton--table-row .app-skeleton-grid { align-items: center; min-block-size: 2.5rem; }
 .app-skeleton--table-row .app-skeleton-grid > span { inline-size: 85%; }

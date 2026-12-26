@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-export type SkeletonKind = 'text' | 'avatar' | 'card' | 'table-row' | 'chart' | 'form';
+type SkeletonKind = 'text' | 'card' | 'table-row' | 'chart' | 'form';
 
 export function AppSkeleton({
   kind, label, repeat = 1, columns = 4, className = '',
