@@ -21,6 +21,8 @@ Authorized mutation → actor/event metadata → audit record → scoped search 
 
 The queued audit CSV requires both audit export and report export permission. Choose a UTC date range and follow the export in **Export history**. Large result sets must be split into smaller date ranges. A queued export and its download are recorded in the audit log.
 
+The last date includes the whole day unless you specify a time. In the Admin dashboard, the store selected in the header applies to the list and both export options. To choose a different store for a queued CSV, change the header selection or clear it first. Tenant operators can only see their own store.
+
 ## When something goes wrong
 
 Check workspace, permission, record state and field errors first. If an action times out, inspect the record and its history before retrying. Escalate with the screen, record identifier and time; omit passwords and payment secrets.
