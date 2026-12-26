@@ -41,7 +41,7 @@ Only the authenticated owner can use this overview. Another customer or a tenant
 
 Your first-registration `tenant_id` remains signup statistics only. Signing in or buying elsewhere never changes it or restricts the purchases included here. Store-private relationships and financial records keep their owning store.
 
-The platform session belongs to the current browser tab. Sign out when finished. If loading fails, retry; if your session expired, sign in again. A globally blocked/inactive/deleted account cannot use the summary. A local store restriction is not a global customer suspension.
+The platform session belongs to the current browser tab. Sign out when finished. A globally blocked/inactive/deleted account cannot use the summary. A local store restriction is not a global customer suspension.
 
 See [discover participating stores](/en/features/global-discovery) and [central account boundaries](/en/roadmap/global-platform).
 
@@ -52,7 +52,9 @@ Check that you signed in with the account used for the purchase. Keep its store 
 
 ## If loading or sign-out fails
 
-Use Retry after a temporary loading failure. For an expired session, reload the account page and sign in again with your existing account. If sign-out reports a failure, retry it; do not assume closing a page completed sign-out. Use the owning shop’s authorized recovery/support process when you cannot access your credentials.
+When you reopen the account page, CartJoin checks the session saved in this tab before showing your purchases or connected accounts. If that check fails, choose **Try again** to keep the saved session and check it again. **Sign in again** clears the saved session from this tab and opens the sign-in form. If your session has expired, sign in with your existing account.
+
+If sign-out fails, try again. Closing a page does not confirm sign-out. If you can’t access your account, use the store’s account recovery or support options.
 
 ## Data flow and outcome
 
