@@ -18,8 +18,9 @@ The dashboard location is **Reports → Order operations**. Start by checking yo
 
 1. **Check the scope.** Confirm the selected store or vendor workspace before reading any totals.
 2. **Choose the dates.** Select up to 93 inclusive UTC days, ending no later than yesterday. The default is the last 30 completed UTC days.
-3. **Generate and wait.** Request generation when a matching snapshot is unavailable. Queued or failed work does not mean there were no orders.
+3. **Wait for the snapshot check.** You can request generation once loading finishes if no matching snapshot is available. Queued or failed work does not mean there were no orders.
 4. **Read the saved cutoff and coverage.** Then compare the counts and available percentages. Export only the snapshot for the scope and dates you intend to review.
+5. If the status check for a queued export fails or times out, choose **Recheck export**. The dashboard resumes checking the same request without creating another export.
 
 Every snapshot has an exclusive observation cutoff at 00:00 UTC. For example, a cutoff of 20 November includes evidence retained before 20 November begins. The worker keeps that cutoff even when generation finishes later. A late-arriving, backdated fact cannot rewrite a snapshot with an earlier cutoff.
 

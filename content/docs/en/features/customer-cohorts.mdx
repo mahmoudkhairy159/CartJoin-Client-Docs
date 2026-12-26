@@ -24,7 +24,9 @@ A customer can register at Store A, later visit Store B and buy first at Store B
 
 ## How to use it
 
-Open **Reports → Customer cohorts** in the appropriate dashboard. Select the supported monthly window and check the report's scope, generation time and observation cutoff before comparing rows. An authorized operator can request a queued generation; wait for its result rather than treating a queued or failed report as an empty report.
+Open **Reports → Customer cohorts** and select the monthly window. Wait for the dashboard to check for a saved snapshot. Once loading finishes, you can request a new snapshot if you have permission. Check its scope, generation time and observation cutoff before comparing rows. A queued or failed report does not mean there were no buyers.
+
+If the status check for a queued export fails or times out, choose **Recheck export** to follow the same request without creating another export.
 
 Read a row from left to right. **Cohort buyers** is its cohort population. **M1** is the following calendar month, **M2** the month after that, and so on. The later month counts each buyer at most once even if they make several purchases.
 
@@ -98,6 +100,6 @@ Reading a report must not change purchases, identity, balances or consent. Backg
 
 ## If something goes wrong
 
-Check the selected scope and dates first. Generation has at most three automatic attempts, with at least a five-minute delay after a failed attempt. A queued request may be waiting for this retry. After the budget is exhausted, ask an administrator to investigate. Repeating **Generate** for the same scope, monthly window and UTC cutoff returns the same work; it cannot reset an exhausted budget. A new UTC observation day permits a new generation. A coverage warning is a reason to investigate source evidence, not permission to fill unknown cells with zero. Use the financial reports when the question concerns money rather than repeat buyers.
+Check the selected scope and dates first. Generation has at most three automatic attempts, with at least a five-minute delay after a failed attempt. A queued request may be waiting for this retry. After the budget is exhausted, ask an administrator to investigate. Requesting generation again for the same scope, monthly window and UTC cutoff returns the same job without resetting the attempt limit. A new UTC observation day permits a new generation. Investigate the evidence behind coverage warnings and avoid counting unknown values as zero. Use the financial reports for questions about money.
 
 Related: [Reports and exports](/en/features/reports) · [Central customer accounts](/en/features/global-customer-account).

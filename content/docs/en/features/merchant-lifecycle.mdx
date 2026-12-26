@@ -8,7 +8,9 @@ roles: ["ADMIN", "TENANT", "VENDOR"]
 
 ## How to use it
 
-Open **Reports → Merchant lifecycle** when available to your role. Select one to twelve calendar months and confirm the store or workspace. Choose **Generate**, wait for completion, then read the saved result. Use **Export** only if you have export permission. The private download expires after 24 hours and still requires your current access.
+Open **Reports → Merchant lifecycle** when available to your role. Select one to twelve calendar months and confirm the store or workspace. Wait for the saved snapshot to finish loading. To generate a new one, choose **Update report** in the Tenant Dashboard or **Request generation** in the Admin or Vendor Dashboard.
+
+You need export permission to save a private copy. If a queued export’s status check fails or times out, choose **Recheck export** to resume checking the same request. The private download expires after 24 hours and still requires your current access.
 
 The selected months identify when an application was submitted, a business was provisioned or a seller workspace was first approved. Later achievements are included through the report's observation cutoff; they are not restricted to those starting months. Generating a report records no purchase, shipment or payment.
 
@@ -164,4 +166,4 @@ flowchart LR
 
 ## When something goes wrong
 
-For **Not generated**, request generation. For a pending job, wait for its recorded result before requesting another. If a file expires, request a new export. For unexpected zero or missing values, check population, scope, cutoff and coverage before concluding that a merchant failed or stopped selling.
+If no snapshot exists, request generation. For a pending job, wait for its recorded result before requesting another. If a file expires, request a new export. For unexpected zero or missing values, check population, scope, cutoff and coverage before concluding that a merchant failed or stopped selling.

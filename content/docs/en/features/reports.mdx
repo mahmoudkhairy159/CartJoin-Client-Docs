@@ -26,6 +26,18 @@ For a store-specific export in the Admin Dashboard, choose the store before requ
 
 Use [customer cohorts](/en/features/customer-cohorts) for retained purchase groups and [shopping funnels](/en/features/shopping-funnel) for optional measured journeys. The [recorded order-operations guide](/en/features/order-operations) explains child-order cancellations, whole-order dispatch and original vendor commitments; that feature has a tested local development checkpoint, with live rollout kept separate. These populations are different and should not be added together.
 
+## Generate and export a saved report
+
+For customer cohorts, [merchant lifecycle](/en/features/merchant-lifecycle), order operations and the shopping funnel, wait for the dashboard to finish checking for a saved snapshot. Generation is disabled during this check. If you need a new snapshot and have permission, use the controls for your dashboard.
+
+| Action | Admin and Vendor | Tenant |
+| --- | --- | --- |
+| Generate the report | **Request generation** | **Update report** |
+| Export the saved result | **Export this snapshot** | **Export this report** |
+| Download the ready file | **Download private JSON** | **Download data file** |
+
+If the status check for a queued export times out or fails, choose **Recheck export**. The dashboard resumes checking the same request without creating another export.
+
 ## Review coupon performance
 
 Choose **Coupons** to see reserved uses, confirmed uses, discounts, and settled refunds by code and currency. Store and platform users can also see each seller's share. A split invoice counts once in the store totals even when it appears for multiple sellers.
