@@ -28,6 +28,17 @@ Enter business and owner names, a reachable phone, optional email, intended mode
 
 The receipt means **received for review**, not approved, paid or launched. Application contact data is private. Submission does not subscribe you to marketing.
 
+## When the reviewer asks for changes
+
+If the status is **Changes requested**, use the existing application reference and original phone number.
+
+1. Select **Send a verification code**. Enter the six digits from the text message, including any leading zero. The phone and code fields accept digits such as 012, ٠١٢ and ۰۱۲.
+2. Select **View requested changes and offers**. Read any message from the reviewer. Upload each requested document as a PDF, JPG or PNG file up to 5 MB. **Uploaded** means the team has received the file. **Verified** means a reviewer has checked it. You can resubmit once every requested file shows either status.
+3. If a new package appears, check the price, currency and billing period. Select **I accept this offer** only if you agree. If you disagree, contact the review team before continuing.
+4. Enter the corrected business and owner names. Include your email if you want it on the application. Select **Resubmit** once. The same application returns to **Submitted** for another review.
+
+If the code expires, select **Request another code**. After changing the code, view the requested changes again and review any offer. Leaving the tracker or changing the reference or phone clears unsent corrections.
+
 ## Platform review
 
 Authorized platform staff open **Administration → Merchant applications**. Review the business, requested mode, requested package version, and owner contact. If the requested version is unavailable, explicitly select an eligible replacement and record the reason. The application keeps a record of the submitted and approved selections.
@@ -64,6 +75,8 @@ An existing merchant is not forced to create a duplicate store or pay again thro
 flowchart LR
   Public[Public CartJoin application] --> Receipt[Private reference]
   Receipt --> Review[Authorized admin review]
+  Review -->|Changes requested| Correct[Verify phone and update details]
+  Correct -->|Resubmit| Review
   Review -->|Approved| Tenant[Atomic tenant and owner provisioning]
   Tenant --> Recover[Owner proves contact ownership]
   Recover --> Setup[Store setup and pilot checks]

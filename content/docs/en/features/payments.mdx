@@ -38,7 +38,9 @@ If the invoice PDF is preparing, try the download again once the file is ready.
 
 With finance access, open **Marketplace Operations** and select **Payment reconciliation**. Open the case to see its amount, reason and history, assign it to yourself, or request a check. If you have a stored event ID or provider reference, submit it for verification. A reference alone cannot confirm payment. While verification is pending, the buyer's payment status refreshes itself on the payment-return and invoice pages. Another charge remains blocked until the outcome is established.
 
-Online payment success requires a verified provider webhook, never the browser return alone. After the gateway, shoppers land on a payment-return page that refreshes the status automatically and shows paid, pending, failed or expired. An open online attempt expires after the store's configured window; the payment then shows as **expired**, reserved holds are released, and a new attempt can start because the invoice stays payable. A declined attempt does not cancel the order: the shopper can start a new attempt until the retry window closes, and orders are cancelled only when that window expires. Bank transfer needs proof and pending approval; rejection returns to awaiting confirmation. COD skips proof. The chosen inactive/unsupported gateway is rejected rather than silently replaced.
+Returning from the gateway does not confirm payment. The store checks the provider's result. If automatic updates stop or the payment is under review, open **Find a checkout** and choose **Check payment** again later. Wait for a confirmed result before trying to pay again.
+
+An **expired** attempt or a released stock reservation can prevent another payment. Check the invoice before placing a new order. After a confirmed decline, use **Try the payment again** only if the option appears within the retry window. Bank transfers require proof and approval. If the store rejects the proof, the payment returns to awaiting confirmation. Cash on delivery needs no transfer proof. An unavailable gateway cannot be used.
 
 ## COD with wallet credit, gift cards or points
 
@@ -106,7 +108,9 @@ A route proves navigation, not permission to perform every action. Related-recor
 
 ## If an online payment is declined
 
-A confirmed decline keeps the failed attempt in the payment history and leaves the order open for a retry. Choose **Continue to payment** to start a new attempt on the same invoice until the retry window closes; once the window closes, the orders are cancelled and **Continue shopping** is the way to place a new order at current prices and stock levels. If the connection dropped while payment was open, the payment-return page shows the updated status automatically.
+After a decline, check the invoice in **Payments**. If **Try the payment again** appears, use it to start another attempt on the same invoice. The failed attempt stays in your history. If the store is still confirming the result, wait for the status to update before trying again.
+
+Once the retry window closes, check whether the order has been cancelled. For a cancelled order, choose **Continue shopping** to place a new order at current prices and stock levels.
 
 For bank transfers requiring a correction, upload new proof and wait for approval. Check the refund status to see whether funds have settled.
 
