@@ -4,6 +4,10 @@
 @import './cartjoin-tokens.css';
 @import './fonts/fonts.css';
 
+/* GuideSearchDialog supplies these native highlight styles directly. The CSS
+   optimizer cannot parse the Fumadocs custom highlight pseudo-element. */
+@source not inline("[&_::highlight(fd-search)]:text-fd-primary [&_::highlight(fd-search)]:underline");
+
 /* CartJoin "Noir & Ivory". Every colour, size, radius and duration below comes from
    cartjoin-tokens.css (generated, do not edit); this file only maps roles onto the guide. */
 
@@ -628,6 +632,11 @@ a.guide-card:hover .role-card-footer .guide-icon { color: var(--cj-accent-text);
 .guide-skeleton-title .app-skeleton-grid > span { block-size: clamp(2rem, 4vw, 3rem); }
 .guide-article-skeleton-body { margin-block: var(--cj-space-8); }
 .guide-search-skeleton { padding: var(--cj-space-3); gap: 0; }
+@media (max-height: 44rem) {
+  #fd-search-dialog-content { inset-block-start: var(--cj-space-4); }
+  /* Leave room for the search input, pagination controls and viewport margins. */
+  .guide-search-results [role="listbox"] { max-block-size: min(460px, 100dvh - 11rem); }
+}
 @media (prefers-reduced-motion: reduce) {
   .guide-search-results > div { transition-duration: 0s; }
 }
