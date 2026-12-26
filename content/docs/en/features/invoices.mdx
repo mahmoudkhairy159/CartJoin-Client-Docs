@@ -7,11 +7,13 @@ roles: ["ADMIN", "CUSTOMER", "TENANT", "VENDOR"]
 
 ## How to use it
 
-Open Invoices and inspect the document, vendor orders, totals and payment status. Customers use Account → Invoices and the invoice detail. Operators use Invoice sequences / integrity where authorized to review numbering anomalies.
+In **Account → Invoices & orders**, select the invoice title or number. Check each vendor order, the totals and payment status. Choose **PDF** to download the document. If the invoice fails to load, select **Try again**. If it cannot be found, return to **Invoices & orders** and check the account and store.
+
+Authorized operators can review numbering anomalies under Invoice sequences / integrity.
 
 <SystemTour tour="feature-invoices" compact />
 
-Open an issued credit note from its refund in **Account → Payments**, or browse the **Credit notes** section. The credit note links back to the owning invoice. A refund can already be visible while its note is being issued.
+Select an issued note number under **Credit notes** on the invoice to open it in **Account → Payments**. You can also open it from the related refund. The credit note links back to the invoice. A refund may appear before its note is issued.
 
 Checkout first creates a **draft (pro-forma) invoice**. A draft carries no legal invoice number. It becomes an issued invoice — and receives its number — at the first successful payment, when an operator approves a COD or bank-transfer payment, or at a zero-total checkout. An abandoned draft expires without ever consuming a number, so numbering stays gapless.
 

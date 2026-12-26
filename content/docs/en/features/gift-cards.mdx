@@ -15,6 +15,20 @@ roles: ["ADMIN", "CUSTOMER", "TENANT"]
 
 <SystemTour tour="feature-gift-cards" compact />
 
+## Review digital gift card sales
+
+In the Tenant Dashboard, open **Digital gift card sales**. Under **Storefront offers**, staff with offer management permission can choose **New offer** or edit an offer. Enter the name, amount and store currency ID, select the status and choose **Save**.
+
+Under **Purchase history**, use **Previous** and **Next** to find the purchase. Select its order number to check the status, scheduled delivery and any review reason. Choose **View order** for the full order. **Refresh** reloads the offers and purchase list.
+
+### Review a processor chargeback
+
+1. If you have permission to manage reversals, open an active purchase. Enter the **Processor case reference** and a reason, then choose **Open chargeback review**. The purchase moves to **Needs review** and an active card is suspended.
+2. A different authorized staff member must open the purchase and check the processor evidence. Choose **Confirm processor chargeback** or **Dismiss**, enter a reason and choose **Submit**.
+3. Confirmation writes off only the remaining balance and cancels pending delivery. Active checkout reservations block confirmation. Dismissing the case reactivates a suspended card if it has not expired.
+
+If a request times out, refresh the list and reopen the purchase to check its state before acting again.
+
 ## Restrictions and decisions
 
 An active gift-card authorization linked to a partially dispatched purchase stays reserved. The authorization and its backing card value are protected from automatic expiry or release when retained dispatch evidence exists, including test evidence. This does not extend its payment authorization: overdue settlement needs staff review. Independent cart-only holds can still expire. Cancelling a card with any active checkout authorization is blocked; resolve the authorization before cancelling, without silently releasing a dispatched purchase.
