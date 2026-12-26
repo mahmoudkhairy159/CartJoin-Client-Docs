@@ -21,7 +21,9 @@ The group detail shows whether each member is eligible for group pricing. **Grou
 
 Open **Drafts and versions** from a price list to prepare changes while shoppers continue to see the current prices. Set a unit price for each quantity break you want to offer. For example, a SKU can have one price at 6 units and a lower price at 12 units. A quantity break changes the unit price once the buyer reaches that quantity.
 
-Use **Preview as customer** to select a customer, SKU, quantity, currency, and evaluation time. Compare the live and proposed unit prices and check which threshold applies. Staff with publishing permission can publish immediately or schedule a future activation. Use version history to cancel a pending version or restore an earlier published configuration.
+Use **Preview as customer** to compare the live and proposed prices for one customer, SKU, quantity, currency and time. Save or discard pending edits before publishing. For an active list, check the audience, active currency and at least one quantity price. If the list shows **Needs review**, check whether its customer group was archived and choose the intended audience again.
+
+With publishing permission, choose **Publish now** or enter an **Activation time** in the store’s time zone and choose **Schedule publication**. In **Publication history**, use **Cancel schedule** before activation or **Restore as new version** to publish a copy of an earlier version. Both actions preserve the history.
 
 Upload a UTF-8 CSV with the heading `sku,min_quantity,price`. Select **Validate CSV** and review any row errors. Apply the validated file to the draft and publish when ready. Export the draft for a copy of its SKU prices and thresholds. Download the file within 24 hours.
 
@@ -33,11 +35,7 @@ assigned location. Use **Pricing contracts** for customer assignments and
 restricted products, then edit the list’s draft and use **Preview as
 customer** to check the matching channel.
 
-For vendor SKUs, request approval of the prices, floor, stacking policy,
-and funding owner before publishing. Vendors review the exact terms in
-their workspace. A store-funded contribution is recorded separately from
-the customer's payment and adjusted proportionally when merchandise is
-refunded.
+For vendor SKUs under contract pricing, request approval for the prices, minimum price, combination with other offers and funding terms. Changing the audience, dates or quantity prices can require fresh approval. Store-funded amounts are tracked separately from customer payments and adjusted proportionally on merchandise refunds.
 
 The server recalculates cart prices. Existing orders keep their original amounts. Price changes require the relevant permission and store workspace.
 
@@ -46,6 +44,8 @@ Validity dates include both the start and end date in the store’s timezone. A 
 For group pricing, the store checks the selected SKU and quantity before ranking lists. A matching group price normally takes precedence over a store-wide price. If several group lists match, the higher priority wins, with the newer list breaking a tie. Within that list, the highest applicable quantity threshold sets the unit price. Store-wide prices remain available for SKUs and quantities without a matching group price. Use **Preview as customer** to check a specific buyer and any applicable contract terms.
 
 ## Quantity and pricing authority
+
+Publish the product and its price list separately. If a seller’s SKU is missing, check that the product is published in this store, the variant is active and the buyer can see the product.
 
 Sign in and select the product option and quantity to see the unit price you qualify for. Product details show upcoming eligible quantity prices. Product cards check the price for one unit. The cart can apply a different price if the quantity changes or an offer expires. Catalog price filters and sorting use public catalog prices.
 

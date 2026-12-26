@@ -56,7 +56,7 @@ Return detail shows when a refund is awaiting settlement, partially settled, und
 
 ## Data flow and outcome
 
-Delivered order → return request → decision → receipt and inspection → inventory disposition and refund. Stock work can continue after a refund or exchange settles. Credit only the inspected, saleable quantities. If the original stock location cannot be resolved, confirm the correct active warehouse before restocking.
+After inspection, choose **Return to stock** only for saleable lines marked for restocking. If the original reservations point to more than one location or none, select an active warehouse for each affected line under **Restock location (optional)**. You can finish restocking after a refund or exchange settles. If a receipt submission is interrupted, check the parcel and received quantities before recording another delivery.
 
 If a refund was already paid from the order, authorized tenant staff can link it to a received return. Enter the existing refund ID and an audit reason. The backend verifies the settled refund against the received lines and refund method. A successful link records the outcome and leaves the existing payment and stock movements intact.
 

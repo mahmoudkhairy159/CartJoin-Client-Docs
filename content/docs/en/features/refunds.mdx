@@ -27,7 +27,7 @@ For new checkouts, the refund ceiling uses what was actually paid after coupons 
 
 A monetary adjustment is different from recording returned units. The API supports an explicit zero quantity for a money-only adjustment; it records no returned units and does not restore unit-based loyalty. Staff should use the approved return workflow to record physical returns. Historical purchases retain their original compatibility rules; inconsistent financial evidence requires review rather than a guessed refund.
 
-The ceiling is the smaller of the order’s remaining refundable value and shared payment headroom. Pending refunds reserve value. Duplicate line IDs are invalid, quantities cap value, and a sibling vendor order’s funds cannot cover an over-refund. Vendor access is read-only.
+For a shared payment, check the seller order’s remaining refundable amount, the unused payment balance and the unused part of the order’s recorded share, if available. The smallest available amount limits the refund. Pending refunds reserve funds against these limits. Enter each line once and check the quantity before confirming. If an expected amount is unavailable, review the existing refunds and provider references before approving a manual settlement or requesting a replacement. Sellers have read-only access.
 
 ## Data flow and outcome
 

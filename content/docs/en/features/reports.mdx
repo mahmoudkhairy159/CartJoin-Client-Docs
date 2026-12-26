@@ -24,6 +24,10 @@ For a store-specific export in the Admin Dashboard, choose the store before requ
 
 ## Choose the report that answers your question
 
+In the Vendor Dashboard, open **Revenue** for the selected store and compare figures in one currency. **Paid total** covers your paid orders. **Refunded total** includes refunds settled during the period, even for earlier sales. **Net revenue** is the difference. A shared invoice may cover several sellers. The provider breakdown includes only amounts that can be traced to your orders. Wallet and gift card payments can also explain a difference between the provider amount and the order total.
+
+Use **Profit** to review sales, fees and transfers by currency. Its reporting days use UTC. For a store’s **Revenue** report, the dates follow the store’s time zone.
+
 Use [customer cohorts](/en/features/customer-cohorts) for retained purchase groups and [shopping funnels](/en/features/shopping-funnel) for optional measured journeys. The [recorded order-operations guide](/en/features/order-operations) explains child-order cancellations, whole-order dispatch and original vendor commitments; that feature has a tested local development checkpoint, with live rollout kept separate. These populations are different and should not be added together.
 
 ## Generate and export a saved report
@@ -71,7 +75,7 @@ flowchart LR
   F --> A
 ```
 
-If a download is unavailable, check that you are signed in to the account that requested it, still have export permission, and have selected the correct workspace. Then request a new export if needed. A failed export is not a completed file. Older profit exports using an unsupported calculation definition remain unavailable; generate a current result before exporting again.
+If a download is unavailable, check your account, export permission and workspace. An older **Profit** or seller **Revenue** export can show as failed after the calculation changes. In **Export history**, choose **Retry** while the request is still valid. After expiry, request a new export for the same dates.
 
 This development checkpoint includes backend acceptance and actual English/Arabic browser export downloads for all three staff dashboards. The walkthroughs use isolated synthetic data; they do not represent live deployment or production results.
 

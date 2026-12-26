@@ -11,6 +11,8 @@ Tenant operators configure zones, methods and rates, and inspect rate quotes. Fo
 
 Tenant staff with shipment access can open **Shipments** from the order and select the exact parcel. Buyers can open the seller order on their invoice and track each parcel as its status becomes available.
 
+In the Vendor Dashboard, select the approved store workspace before opening **Shipments**. Match the order number and parcel to your seller order. If a parcel is missing, confirm the workspace and order with the store before creating another parcel.
+
 <SystemTour tour="feature-shipping" compact />
 
 ## Restrictions and decisions
@@ -20,6 +22,8 @@ New parcels start in Pending. Staff and sellers can record picking and packing. 
 ## Address coverage and method cost
 
 Delivery options are resolved from the selected country, state and city, including saved addresses represented by location IDs. Checkout shows the rate, shipping discount, and net charge for the invoice. Each seller order shows its own share. Carrier quotes and statement fees belong to the shipment and are reviewed separately.
+
+If the expected option is missing, check the address against the active zone. Confirm that the method is active in that zone and that its rate covers the order amount and, where applicable, the shipment weight. If saving the zone fails, reopen it and verify its saved regions before quoting delivery.
 
 When configuring rates, use inclusive amount and weight ranges. If ranges overlap, give the intended rate a higher priority. Existing equal-priority rows use the minimum order amount and then the rate ID to break ties. A quote can change when the address, cart, or rate configuration changes.
 

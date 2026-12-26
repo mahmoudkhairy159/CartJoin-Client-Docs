@@ -19,7 +19,9 @@ A payment settlement review badge means a captured payment needs attention befor
 
 Tenant staff with permission to view orders receive an inbox notice when an order first goes on hold. A cancellation or refund after capture needs manual reconciliation before fulfillment.
 
-In **Account → Invoices and orders**, search by invoice number, seller order number, or seller name. Use the status tabs and page controls for older purchases. The invoice groups the seller orders and lets you track each one independently.
+In **Account → Invoices & orders**, search by invoice number, seller order number, or seller name. Use the status tabs and page controls for older purchases. The invoice groups the seller orders and lets you track each one independently.
+
+To cancel one seller’s entire order, select **Cancel order** on that order when available. Check the seller and order number first. Other orders on the same invoice can continue. To remove only some units, use **Order change requests**. See [how cancellation affects the invoice](/en/features/invoices).
 
 Tenant staff with order export permission can export the filtered order list or selected orders to a private CSV. Check the export status and download the completed file before it expires.
 
@@ -46,7 +48,7 @@ The current delivery address is shown separately from the purchase record. An ac
 
 ### Ask the store to reduce a quantity
 
-In the owning storefront, sign in and open the invoice under **Invoices and orders**. In **Order change requests** for the seller order, select an eligible item, enter the units to remove, and give the store a reason. If you cannot confirm the result after submitting, retry with the form unchanged or refresh the request list. See your saved requests under **Change request history** in the same store account.
+In the owning storefront, sign in and open the invoice under **Invoices & orders**. In **Order change requests** for the seller order, select an eligible item, enter the units to remove, and give the store a reason. If you cannot confirm the result after submitting, retry with the form unchanged or refresh the request list. See your saved requests under **Change request history** in the same store account.
 
 Tenant staff with amendment permission review the request in **Order amendments**. Refresh after a revision conflict and check the current packing, handoff, and payment state before retrying. The store decision, order change, and refund progress appear separately. After delivery, use the returns workflow when eligible. To cancel the entire order, use its cancellation action.
 
@@ -91,8 +93,9 @@ A route proves navigation, not permission to perform every action. Related-recor
 
 ## Follow each seller's delivery progress
 
-Open your invoice in the current store. Use **Track parcel** on a seller order and switch between its parcels for individual carrier events. Each seller order has a **Delivery
-progress** panel with its remaining required units and dispatched/received counts.
+In **Invoices & orders**, choose **Track parcel** on a seller order. If it has several parcels, select one to check the **Carrier timeline**. A **Partially delivered** order still has units outstanding.
+
+Open the invoice detail for the seller order’s **Delivery progress** panel. It shows the remaining required units and the numbers handed to the carrier and received by the customer.
 The purchased quantities stay visible; only settled physical-unit refunds reduce
 the remaining target. A monetary refund alone does not remove a physical unit. If a later unit refund invalidates the saved parcel plan, dispatch and delivery counts show as unknown rather than zero. The verification notice does not erase earlier delivery evidence; check the order status or contact the store.
 
@@ -106,6 +109,6 @@ provided; the screen never substitutes the time a later update was recorded.
 Payment remains separate: delivery does not mean COD was collected. Once there is
 retained handoff for any parcel, **Cancel order** is no longer offered and new
 payment attempts are blocked; contact the store to reconcile the existing order.
-If progress cannot load, choose **Try again**. Your global customer login works
+If the invoice’s progress panel cannot load, choose **Try again**. Your global customer login works
 across stores, while these invoices and parcel details remain private to the
 store and purchase owner. Internal evidence IDs and reviewer notes are not shown.
