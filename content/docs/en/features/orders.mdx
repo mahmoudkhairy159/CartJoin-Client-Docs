@@ -23,7 +23,7 @@ In **Account → Invoices & orders**, search by invoice number, seller order num
 
 To cancel one seller’s entire order, select **Cancel order** on that order when available. Check the seller and order number first. Other orders on the same invoice can continue. To remove only some units, use **Order change requests**. See [how cancellation affects the invoice](/en/features/invoices).
 
-Tenant staff with order export permission can export the filtered order list or selected orders to a private CSV. Check the export status and download the completed file before it expires.
+Tenant staff with order export permission can export the filtered order list or selected orders to a private CSV. If the request appears to stall, check the export status before requesting another file. Download the completed file before it expires.
 
 <SystemTour tour="dashboard-settlement-review" compact />
 
@@ -38,9 +38,11 @@ Tenant staff with order export permission can export the filtered order list or 
 
 ## Restrictions and decisions
 
-Platform order screens are oversight only. Normal progress is pending → confirmed → processing → shipped → delivered. Vendors cannot cancel from processing; tenant operators have a wider pre-handoff cancellation rule. Any retained parcel handoff blocks cancellation, even before the whole order is Shipped. A status is not a free-form field and a refund is not a total edit.
+Platform staff can review orders. Normal progress is pending → confirmed → processing → shipped → delivered. Vendors can cancel only pending or confirmed orders. Store staff have more options before handoff. A recorded parcel handoff blocks cancellation even before the whole order is shipped.
 
 ## Correct an order before handoff
+
+If you lose confirmation of an address correction, check the current delivery address and revision. Retry with the same details only if the correction is still missing and the revision has not changed.
 
 Open **Order amendments** in the tenant order detail. Staff with amendment permission can correct an eligible delivery address or reduce eligible paid quantities. Enter a reason and review the logged revision. Address correction requires the original delivery zone, service, and charge. If the shipping quote could not be verified, contact store support for review. A quantity reduction can remain pending while the refund settles.
 

@@ -1,33 +1,33 @@
 ---
 title: "Dashboard coverage and verification limits"
-description: "Source-based coverage with honest readiness labels."
+description: "Guide coverage, application routes and verification limits."
 ---
 
 ## Development verification — 18 November 2026
 
-Customer payment/invoice/refund regression:251 passed987 assertions. Focused payment outcomes and credit-note display checks:17 passed83 assertions. Local EN/AR success and decline were exercised in the browser, with synthetic invoices and no real charge. SMS and signed shipping adapters are development-only. These results do not certify live providers or deployment.
+Payment, invoice and refund checks passed 251 tests with 987 assertions. Payment outcomes and credit-note display passed another 17 tests with 83 assertions. Local EN/AR success and decline were exercised in the browser, with synthetic invoices and no real charge. SMS and signed shipping adapters are development-only. These results do not certify live providers or deployment.
 
 
 ## Edition scope
 
-47 feature guides, four role handbooks and three main business workflows in each language, with detailed source appendices. Navigation coverage comes from all four frontend route trees. Business guidance uses module documents and targeted source review of services, routes and constraints.
+Each language has 59 feature guides, four role handbooks and four workflows. The table counts entry routes in the three dashboards and the storefront, including customer account pages. Actions depend on your permissions and store settings.
 
-| Surface | Mapped route entries | Child route files inspected by extraction |
+| Surface | Mapped routes | Child route files |
 |---|---|---|
-| [admin](/en/roles/admin) | 66 | 54 |
-| [tenant](/en/roles/tenant) | 68 | 53 |
-| [vendor](/en/roles/vendor) | 30 | 24 |
-| [customer](/en/roles/customer) | 30 | 4 |
+| [Platform admin](/en/roles/admin) | 70 | 54 |
+| [Store team](/en/roles/tenant) | 78 | 53 |
+| [Vendor](/en/roles/vendor) | 35 | 24 |
+| [Customer](/en/roles/customer) | 38 | 4 |
 
 ## What was checked
 
 Marketplace operations: policy acceptance, vendor reply/appeal, store review,
 platform assignment/dismissal, work queues and immutable history were checked
-with synthetic local examples in EN/AR. Three contextual tours and six30–40s
+with synthetic local examples in EN/AR. Three contextual tours and six 30–40 second
 captioned screenshot clips played to completion with the correct default
-language and no captured console/media errors. Backend evidence hardening:
-53 tests239 assertions; Order regression62 tests177 assertions. Admin55 focused
-and related checks pass. These results do not complete later roadmap phases.
+language and no captured console/media errors. Backend evidence checks passed
+53 tests with 239 assertions. The order suite passed 62 tests with 177 assertions.
+All 55 Admin checks passed. These results do not complete later roadmap phases.
 
 - Extracted frontend routes and mapped every entry to a guide or classified error/developer screen.
 - Reviewed checkout/invoice/order ownership and inventory, payment, refund and selected finance constraints.

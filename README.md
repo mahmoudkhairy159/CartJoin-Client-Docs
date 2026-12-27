@@ -143,7 +143,9 @@ Role selection filters documentation navigation; it does not implement applicati
 
 ### Source evidence
 
-Run `python scripts/source-inventory.py --check` to check current Angular entry routes and customer account routes against the feature map and English and Arabic guide files. This reads the four frontend checkouts and leaves the recorded evidence and guides untouched.
+Run `python scripts/source-inventory.py --check` to compare Angular entry routes, customer account routes and child route files with the saved inventory. It checks both languages without writing files. The separate merchant platform has its own onboarding and account guides.
+
+When navigation changes, review the route definitions and feature assignments first. Run `python scripts/source-inventory.py --routes-only` to update the four navigation snapshots and their source commits. This preserves the original backend evidence and authored guides. Update the affected role tables, feature screen maps and coverage counts in both languages. Run `bun run docs:check` to compare these tables with the refreshed inventory, then rerun the source check. A clean checkout of the guide repository alone can run the table checks in CI.
 
 Keep `CartJoin-Admin-Dashboard-Frontend`, `CartJoin-Tenant-Dashboard-Frontend`, `CartJoin-Vendor-Dashboard-Frontend` and `CartJoin-Storefront-Frontend` beside this repository. If the storefront folder is named `CartJoin-Customer-Frontend`, the script uses it when the canonical folder is absent. The inventory always records `CartJoin-Storefront-Frontend`. Running the docs app itself requires no sibling checkouts.
 

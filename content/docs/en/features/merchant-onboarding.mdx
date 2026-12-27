@@ -12,6 +12,8 @@ The local preview provides English and Arabic package comparison and assisted ap
 
 The application has three steps. Enter contact details, choose a mode and package, then review before submitting. Save the receipt reference. Open **Application status** and enter that reference and the original application phone. The result shows the current review state. A mismatch returns a single lookup error.
 
+If you receive no reference, keep the application open and retry with the same details. If you already have a reference and the status check fails, try the lookup again with that reference and the original phone number.
+
 <SystemTour tour="feature-merchant-onboarding" compact />
 
 ## Choose a mode and package
@@ -95,3 +97,14 @@ flowchart LR
 Keep the application reference when asking the review team for help. Do not submit passwords, gateway secrets or unnecessary financial documents. If approval is retried after a network failure, inspect the existing result first. If owner recovery fails, verify the workspace and contact identity through the authorized support path; never share a reusable secret in the public application.
 
 [Subscription and invoice guide](/en/features/subscriptions) · [Merchant/vendor operating plan](/en/roadmap/onboarding)
+
+<details className="guide-technical-details">
+<summary>Screen paths for technical reference</summary>
+
+{/* SCREEN_MAP */}
+| Dashboard | Entry paths |
+|---|---|
+| [Admin](/en/roles/admin) | `/merchant-applications` |
+{/* /SCREEN_MAP */}
+
+</details>

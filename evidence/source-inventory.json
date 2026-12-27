@@ -113,6 +113,11 @@
           "special": null
         },
         {
+          "path": "/settings-overview",
+          "feature": "settings",
+          "special": null
+        },
+        {
           "path": "/configs",
           "feature": "settings",
           "special": null
@@ -129,6 +134,11 @@
         },
         {
           "path": "/platform-settings",
+          "feature": "settings",
+          "special": null
+        },
+        {
+          "path": "/feature-releases",
           "feature": "settings",
           "special": null
         },
@@ -468,6 +478,9 @@
           ":id"
         ],
         "src/app/features/notifications/notifications.routes.ts": [
+          "campaigns/:id/edit",
+          "campaigns/:id",
+          "campaigns",
           "",
           "broadcast",
           "inbox",
@@ -505,6 +518,7 @@
           "shopping-funnel",
           "order-operations",
           "merchant-lifecycle",
+          "export-history",
           ":type"
         ],
         "src/app/features/returns/returns.routes.ts": [
@@ -563,7 +577,10 @@
           "",
           ":id"
         ],
-        "src/app/features/users/users.routes.ts": [],
+        "src/app/features/users/users.routes.ts": [
+          "closed",
+          "duplicate-cases"
+        ],
         "src/app/features/vendor-admins/vendor-admins.routes.ts": [],
         "src/app/features/vendor-roles/vendor-roles.routes.ts": [],
         "src/app/features/vendors/vendors.routes.ts": [],
@@ -579,7 +596,7 @@
           ":webhookId/deliveries/:deliveryId"
         ]
       },
-      "route_source_sha256": "4e8d527e49f9ca3180bad3125a9dcf138a53ab842fd8c6a6476ce95542dac6fc"
+      "route_source_sha256": "53b37f5d2f478854c5961aef302ebef7b4a103ce43b098b43dab61c2db3db8c1"
     },
     "tenant": {
       "repository": "CartJoin-Tenant-Dashboard-Frontend",
@@ -602,6 +619,16 @@
         {
           "path": "/cart-recovery",
           "feature": "cart-recovery",
+          "special": null
+        },
+        {
+          "path": "/marketplace-operations/reconciliation/payment/:id",
+          "feature": "payments",
+          "special": null
+        },
+        {
+          "path": "/marketplace-operations/reconciliation/refund/:id",
+          "feature": "refunds",
           "special": null
         },
         {
@@ -805,6 +832,16 @@
           "special": null
         },
         {
+          "path": "/settlement-payment-evidence",
+          "feature": "settlements",
+          "special": null
+        },
+        {
+          "path": "/settlement-exceptions",
+          "feature": "settlements",
+          "special": null
+        },
+        {
           "path": "/payouts",
           "feature": "settlements",
           "special": null
@@ -915,6 +952,11 @@
           "special": null
         },
         {
+          "path": "/settings-overview",
+          "feature": "settings",
+          "special": null
+        },
+        {
           "path": "/settings",
           "feature": "settings",
           "special": null
@@ -963,6 +1005,7 @@
         "src/app/features/auth/auth.routes.ts": [
           "",
           "login",
+          "accept-invitation",
           "forgot-password",
           "verify-code",
           "reset-password",
@@ -978,9 +1021,13 @@
           "",
           "tools",
           ":id",
-          "new"
+          "new",
+          "bulk"
         ],
-        "src/app/features/coupons/coupons.routes.ts": [],
+        "src/app/features/coupons/coupons.routes.ts": [
+          "batches/new",
+          "batches"
+        ],
         "src/app/features/faqs/faqs.routes.ts": [],
         "src/app/features/flash-sales/flash-sales.routes.ts": [],
         "src/app/features/gift-cards/gift-card-policies.routes.ts": [
@@ -990,6 +1037,12 @@
           "",
           "new",
           "liability",
+          "approvals",
+          "reconciliation",
+          "security",
+          "purchases",
+          "exports",
+          ":publicId/delivery",
           ":publicId"
         ],
         "src/app/features/inventory/inventory.routes.ts": [
@@ -1005,6 +1058,7 @@
         "src/app/features/invoices/invoices.routes.ts": [
           "",
           "credit-notes",
+          "credit-notes/:id",
           "settings",
           "sequences",
           ":id"
@@ -1027,12 +1081,14 @@
         ],
         "src/app/features/notifications/notifications.routes.ts": [
           "",
+          "campaigns",
           "inbox",
           "inbox/:id",
           "preferences"
         ],
         "src/app/features/orders/orders.routes.ts": [
           "",
+          "drafts",
           ":id"
         ],
         "src/app/features/payments/payment-gateways.routes.ts": [],
@@ -1043,7 +1099,10 @@
           "",
           ":id"
         ],
-        "src/app/features/price-lists/price-lists.routes.ts": [],
+        "src/app/features/price-lists/price-lists.routes.ts": [
+          "contracts",
+          ":id/versions"
+        ],
         "src/app/features/product-prices/product-prices.routes.ts": [],
         "src/app/features/products/products.routes.ts": [],
         "src/app/features/profile/profile.routes.ts": [
@@ -1063,6 +1122,9 @@
           "shopping-funnel",
           "order-operations",
           "merchant-lifecycle",
+          "banner-performance",
+          "branch-operations",
+          "export-history",
           ":type"
         ],
         "src/app/features/returns/returns.routes.ts": [
@@ -1071,6 +1133,7 @@
         ],
         "src/app/features/reviews/reviews.routes.ts": [
           "",
+          "reports",
           ":id"
         ],
         "src/app/features/search-query-log/search-query-log.routes.ts": [
@@ -1085,6 +1148,7 @@
         "src/app/features/settlements/settlements.routes.ts": [
           "",
           ":id",
+          "reconciliation",
           "new",
           ":vendorId"
         ],
@@ -1096,6 +1160,7 @@
         "src/app/features/shipping/shipping-rates.routes.ts": [],
         "src/app/features/shipping/shipping-zones.routes.ts": [],
         "src/app/features/shipping-providers/shipping-providers.routes.ts": [
+          "cod-remittances",
           "",
           "connect",
           ":providerId/credentials"
@@ -1132,12 +1197,17 @@
           "payout-accounts",
           ":id"
         ],
-        "src/app/features/user-groups/user-groups.routes.ts": [],
+        "src/app/features/user-groups/user-groups.routes.ts": [
+          "segment-preview",
+          ":id/history",
+          ":id/segment"
+        ],
         "src/app/features/users/users.routes.ts": [],
         "src/app/features/wallet/wallet.routes.ts": [
           "",
           "accounts",
           "accounts/:id",
+          "cashback-policy",
           "adjustments",
           "reconciliation-cases",
           "reconciliation-cases/:id",
@@ -1152,7 +1222,7 @@
           ":id"
         ]
       },
-      "route_source_sha256": "d1fad8d48c9326e9bed0326f71885de10c53f6cadd12ce636f83adee75cab4a0"
+      "route_source_sha256": "392ea9ff929ee6b9593bb4976fd0b5f83ac636a6b2458dcb9ce6e72d9e254bc3"
     },
     "vendor": {
       "repository": "CartJoin-Vendor-Dashboard-Frontend",
@@ -1180,6 +1250,16 @@
         {
           "path": "/marketplace-operations",
           "feature": "marketplace-operations",
+          "special": null
+        },
+        {
+          "path": "/flash-sales",
+          "feature": "flash-sales",
+          "special": null
+        },
+        {
+          "path": "/price-list-agreements",
+          "feature": "pricing",
           "special": null
         },
         {
@@ -1273,6 +1353,11 @@
           "special": null
         },
         {
+          "path": "/settings-overview",
+          "feature": "settings",
+          "special": null
+        },
+        {
           "path": "/store-configuration",
           "feature": "settings",
           "special": null
@@ -1351,6 +1436,7 @@
         ],
         "src/app/features/inventory/inventory.routes.ts": [
           "",
+          "adjustments",
           "adjust"
         ],
         "src/app/features/invoices/invoices.routes.ts": [
@@ -1381,6 +1467,7 @@
           "shopping-funnel",
           "order-operations",
           "merchant-lifecycle",
+          "export-history",
           ":type"
         ],
         "src/app/features/returns/returns.routes.ts": [
@@ -1418,11 +1505,16 @@
           ""
         ]
       },
-      "route_source_sha256": "eda66bb90e276cae3a93c3c9b3c6390ee8f401aeefe05b4657a234cbd286e2e1"
+      "route_source_sha256": "446555bc818f60807b0fc6edd57cfef8026bcfb2742ebe339daae9b7395fa504"
     },
     "customer": {
       "repository": "CartJoin-Storefront-Frontend",
       "root_routes": [
+        {
+          "path": "/preview/cms/:token",
+          "feature": "cms",
+          "special": null
+        },
         {
           "path": "/auth",
           "feature": "access",
@@ -1449,6 +1541,11 @@
           "special": null
         },
         {
+          "path": "/flash/:slug",
+          "feature": "flash-sales",
+          "special": null
+        },
+        {
           "path": "/flash",
           "feature": "flash-sales",
           "special": null
@@ -1456,6 +1553,11 @@
         {
           "path": "/branches",
           "feature": "tenants",
+          "special": null
+        },
+        {
+          "path": "/faqs/:id",
+          "feature": "support",
           "special": null
         },
         {
@@ -1474,6 +1576,11 @@
           "special": null
         },
         {
+          "path": "/preview/cms-editor",
+          "feature": "cms",
+          "special": null
+        },
+        {
           "path": "/page/:slug",
           "feature": "cms",
           "special": null
@@ -1485,6 +1592,11 @@
         },
         {
           "path": "/checkout",
+          "feature": "checkout",
+          "special": null
+        },
+        {
+          "path": "/order-drafts/:id",
           "feature": "checkout",
           "special": null
         },
@@ -1559,6 +1671,16 @@
           "special": null
         },
         {
+          "path": "/account/gift-cards/buy",
+          "feature": "gift-cards",
+          "special": null
+        },
+        {
+          "path": "/account/gift-cards/purchases/:publicId",
+          "feature": "gift-cards",
+          "special": null
+        },
+        {
           "path": "/account/payments",
           "feature": "payments",
           "special": null
@@ -1591,6 +1713,8 @@
           "wallet",
           "loyalty",
           "gift-cards",
+          "gift-cards/buy",
+          "gift-cards/purchases/:publicId",
           "payments",
           "profile",
           "notifications",
@@ -1605,14 +1729,15 @@
         ],
         "src/app/features/checkout/checkout.routes.ts": [
           "",
-          "confirm/:invoiceId"
+          "confirm/:invoiceId",
+          "payment-return"
         ],
         "src/app/features/vendor/vendor.routes.ts": [
           "",
           ":slug"
         ]
       },
-      "route_source_sha256": "518dd5481d6d8366929d60373d3470c2497becbd345f9cbe1024d59870f42ca6"
+      "route_source_sha256": "f09507c88b7c6277e05ebc4c7c8d8e09c405fbe060381a82391306c8e7406d17"
     }
   },
   "features": {
@@ -21872,5 +21997,11 @@
         }
       ]
     }
+  },
+  "navigation_commits": {
+    "CartJoin-Admin-Dashboard-Frontend": "2821c30aa36bf2d4e608efedf3ca0de4ed8f53e8",
+    "CartJoin-Tenant-Dashboard-Frontend": "70c639424e6a284e496c75e9c359ef3e3e09cb45",
+    "CartJoin-Vendor-Dashboard-Frontend": "9a7063870af7bfa529d931cb021a9307696450a2",
+    "CartJoin-Storefront-Frontend": "7a0ce77b72003d67688afec9667fd0ccb68cd8d0"
   }
 }

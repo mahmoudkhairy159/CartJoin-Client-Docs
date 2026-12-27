@@ -211,7 +211,8 @@ def write_guides(inventory):
 def main():
     parser = argparse.ArgumentParser(description='Extract source evidence from sibling CartJoin checkouts.', allow_abbrev=False)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--check', action='store_true', help='Check current frontend route mappings and guide targets without writing files.')
+    mode.add_argument('--check', action='store_true', help='Compare the recorded route inventory with the checkouts and verify both languages.')
+    mode.add_argument('--routes-only', action='store_true', help='Refresh frontend navigation evidence without replacing backend evidence or authored pages.')
     mode.add_argument('--inventory-only', action='store_true', help='Write the inventory JSON without rewriting guides.')
     args = parser.parse_args()
     inventory = {
@@ -223,8 +224,13 @@ def main():
     try:
         for surface, name in SURFACES.items():
             inventory['surfaces'][surface] = frontend_routes(surface, name)
-        if args.check:
+        if args.check or args.routes_only:
+            path = ROOT / 'evidence/source-inventory.json'
+            recorded = json.loads(path.read_text(encoding='utf-8'))
+            stale = []
             for surface, data in inventory['surfaces'].items():
+                if recorded['surfaces'].get(surface) != data:
+                    stale.append(surface)
                 for route in data['root_routes']:
                     if route['feature']:
                         for lang in ('en', 'ar'):
@@ -232,6 +238,14 @@ def main():
                             if not guide.is_file():
                                 raise ValueError(f"Missing guide for {surface}{route['path']}: {guide}")
                 print(f"{surface}: {len(data['root_routes'])} mapped entries, {len(data['child_route_files'])} child route files")
+            if args.routes_only:
+                recorded['surfaces'] = inventory['surfaces']
+                recorded['navigation_commits'] = {
+                    name: git(sibling(name), 'rev-parse', 'HEAD') for name in SURFACES.values()
+                }
+                path.write_text(json.dumps(recorded, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+            elif stale:
+                raise ValueError(f"Navigation inventory differs for {', '.join(stale)}. Review the changes and run --routes-only.")
             return
 
         for name in ['CartJoin-Backend', *SURFACES.values(), 'CartJoin-Platform-Frontend']:

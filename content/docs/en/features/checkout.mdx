@@ -7,6 +7,8 @@ roles: ["CUSTOMER"]
 
 ## How to use it
 
+Enter a phone number for the delivery address. If the store asks you to correct it, check the digits and include the country code. At review, confirm each seller name and item before placing the order.
+
 Follow Checkout’s four steps: Address, Delivery, Payment, Review. Confirm the vendor split and final total, then submit once and wait for the invoice confirmation. Guests use cash on delivery and keep the private confirmation/PDF. Signed-in customers can also continue from Account → Invoices. A phone is required; email is optional.
 
 If your selected method is unavailable at review, choose delivery again. A temporary quote outage leaves the cart intact. Retry checkout once quotes are available. The chosen method determines the charge even when you request a later day.
@@ -71,7 +73,7 @@ A route proves navigation, not permission to perform every action. Related-recor
 
 | Dashboard | Frontend entry paths |
 |---|---|
-| [customer](/en/roles/customer) | `/checkout` |
+| [customer](/en/roles/customer) | `/checkout`, `/order-drafts/:id` |
 
 [Exact route, field and enum source trail](/en/evidence/checkout)
 {/* /SCREEN_MAP */}

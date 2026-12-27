@@ -66,9 +66,49 @@ for(const [id,tour] of Object.entries(tours)){
  }
 }
 const inventory=JSON.parse(fs.readFileSync('evidence/source-inventory.json','utf8'));
-for(const [surface,s] of Object.entries(inventory.surfaces))for(const route of s.root_routes){
- if(!route.feature&&!route.special)errors.push(`Unclassified route ${surface}${route.path}`);
- if(route.feature&&!pages.has('en/features/'+route.feature))errors.push(`No guide for ${surface}${route.path}`);
+function mappedSection(text, marker) {
+ const parts = text.split('{/* ' + marker + ' */}');
+ if (parts.length !== 2) return '';
+ const section = parts[1].split('{/* /' + marker + ' */}');
+ return section.length === 2 ? section[0] : '';
+}
+for (const lang of ['en', 'ar']) {
+ const sources = new Map();
+ const guide = slug => {
+  if (!sources.has(slug)) sources.set(slug, fs.readFileSync(path.join(dir, lang, slug + '.mdx'), 'utf8'));
+  return sources.get(slug);
+ };
+ const coverage = guide('coverage');
+ for (const [surface, {root_routes: routes, child_route_files: children}] of Object.entries(inventory.surfaces)) {
+  const table = mappedSection(guide('roles/' + surface), 'ROUTE_MAP');
+  const entries = [...table.matchAll(/^\| `([^`]+)` \| (.+?) \|\r?$/gm)];
+  if (entries.length !== routes.length) errors.push(`Route count mismatch in ${lang}/roles/${surface}`);
+  if (!coverage.includes(`(/${lang}/roles/${surface}) | ${routes.length} | ${Object.keys(children).length} |`)) {
+   errors.push(`Stale coverage table for ${lang}/${surface}`);
+  }
+  for (const route of routes) {
+   const where = `${lang}/${surface}${route.path}`;
+   const row = entries.find(([, slug]) => slug === route.path);
+   if (!row) errors.push(`Missing role entry for ${where}`);
+   if (!route.feature) {
+    if (!route.special) errors.push(`Unclassified route ${where}`);
+    continue;
+   }
+   const feature = 'features/' + route.feature;
+   if (!pages.has(lang + '/' + feature)) {
+    errors.push(`No guide for ${where}`);
+    continue;
+   }
+   if (row && row[2].match(/\]\(([^)#]+)/)?.[1] !== `/${lang}/${feature}`) {
+    errors.push(`Incorrect guide for ${where}`);
+   }
+   const screens = mappedSection(guide(feature), 'SCREEN_MAP');
+   if (!screens.split('\n').some(line =>
+    line.includes(`(/${lang}/roles/${surface})`) && line.includes('`' + route.path + '`'))) {
+    errors.push(`Missing entry for ${where} in ${feature}`);
+   }
+  }
+ }
 }
 const old=/(MENT ARP|Plakment|10\.22\.3\.81|agency-erp|SUPER_ADMIN|BUSINESS_DEVELOPMENT)/i;
 for(const file of [...files,...walk(path.join(root,'app')),...walk(path.join(root,'lib')),...walk(path.join(root,'components'))].filter(p=>/\.(tsx?|css|mdx)$/.test(p)))if(old.test(fs.readFileSync(file,'utf8')))errors.push(`ERP residue in ${file}`);
