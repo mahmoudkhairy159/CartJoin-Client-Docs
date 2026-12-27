@@ -7,9 +7,13 @@ roles: ["ADMIN", "CUSTOMER", "TENANT", "VENDOR"]
 
 ## How to use it
 
-Tenant operators open Refunds, inspect the order and available amounts, preview the selected quantities/value, then initiate through the authorized flow. Every refund creation carries an idempotency key, so a double submit cannot create a second refund. Manual settlement requires a settlement reference and accepts an optional proof file, and the settler must differ from the initiator unless they hold the self-settle permission. For a refund stuck in pending, use **Verify with gateway** to ask the provider directly. Vendors inspect their own refund share.
+In the tenant dashboard, open **Orders** and select the order. Expand **Preview order refund**. Enter a positive quantity for at least one item and a positive refund amount with up to two decimal places. Choose an available refund method, then select **Preview order refund**. Check the total and where each amount will go. If you have permission to issue refunds, select **Confirm refund**. Track the request in **Refunds**. If confirmation times out, retry without changing the form. The dashboard reuses the same request key to prevent a duplicate refund. Changing the details starts a new request.
 
-Vendor staff can inspect refund information. Authorized administrators can close the order refund once all successful refunds for that order cover its full total. A partial refund keeps the order open.
+For manual settlement, enter the settlement reference. You can also attach proof. A different staff member must settle the refund unless the initiator has permission to settle their own request.
+
+For a pending online refund to the original payment method, wait at least two minutes after dispatch. Staff with settlement permission can then use **Verify with gateway**. If the provider cannot confirm the outcome, the refund stays pending.
+
+Vendors can review their own share. Store staff with permission to change order status can mark an order with a refund request as refunded once successful refunds cover its full total. A partial refund keeps the order open.
 
 In **Account → Payments**, open **Refunds** to see the amount, source purchase, destination, and progress. An eligible cancellation refund can appear while it is pending. Its credit note is available once issued. If a failed refund has a replacement, the history identifies the replacement and shows its own status. The store confirms any method-specific timing.
 
@@ -19,7 +23,7 @@ Select **View refund receipt** on the matching refund, including one sent to the
 
 ## Restrictions and decisions
 
-With finance access, open **Marketplace Operations** and select **Refund reconciliation** for a dispatched refund whose result is still unclear. Request a check or submit a stored event ID or provider reference. The original amount remains reserved while the outcome is unknown: a leg reported as failed also keeps its amount reserved until the gateway confirms it was never executed. Authorized refund staff can run **Verify with gateway** on a pending refund; the inquiry either settles the refund or confirms non-execution. If the provider conclusively verifies that an eligible leg never executed, authorized refund staff can request a replacement for that leg. Successful legs stay settled.
+With finance access, open **Marketplace Operations** and select **Refund reconciliation** for a dispatched refund whose result is still unclear. Request a check or submit a stored event ID or provider reference. The original amount remains reserved until the provider confirms the outcome. Even if one part is reported as failed, its amount stays reserved until the gateway confirms it never went through. Only then can authorized refund staff request a replacement for that part if it is eligible. Successful parts stay settled.
 
 In a local development preview, guarded test tooling can confirm or decline a previously dispatched test-payment refund. Confirmation updates the normal refund history and balances. A decline releases only that refund’s reservation; other pending refunds remain reserved. These are simulated results, not money returned by a live provider.
 
