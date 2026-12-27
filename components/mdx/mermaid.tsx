@@ -1,20 +1,32 @@
 'use client';
 
-import { Suspense, use, useDeferredValue, useId, useSyncExternalStore } from 'react';
+import { Suspense, use, useDeferredValue, useEffect, useId, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { AppSkeleton } from '@/components/app-skeleton';
 
 export function Mermaid({ chart }: { chart: string }) {
-  const isClient = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
+  const frame = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
+
+  useEffect(() => {
+    const node = frame.current;
+    if (!node || !('IntersectionObserver' in window)) {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      setNearby(true);
+    }, { rootMargin: '300px 0px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const placeholder = <AppSkeleton kind="chart" label="Loading diagram · جارٍ تحميل الرسم" />;
   return (
-    <div className="guide-mermaid-frame">
-      {isClient
+    <div ref={frame} className="guide-mermaid-frame">
+      {nearby
         ? <Suspense fallback={placeholder}><MermaidContent chart={chart} /></Suspense>
         : placeholder}
     </div>
@@ -80,19 +92,18 @@ function MermaidContent({ chart }: { chart: string }) {
   const renderedTheme = useDeferredValue(resolvedTheme);
   const { default: mermaid } = use(cachePromise('mermaid', () => import('mermaid')));
 
-  mermaid.initialize({
-    startOnLoad: false,
-    securityLevel: 'loose',
-    fontFamily: 'inherit',
-    themeCSS: 'margin: 1.5rem auto 0;',
-    theme: 'base',
-    themeVariables: tokenThemeVariables(),
-    suppressErrorRendering: true,
-  });
-
   // A diagram that does not parse must not take the whole page down with it.
   const result = use(
     cachePromise(`${chart}-${renderedTheme}`, () => {
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'loose',
+        fontFamily: 'inherit',
+        themeCSS: 'margin: 1.5rem auto 0;',
+        theme: 'base',
+        themeVariables: tokenThemeVariables(),
+        suppressErrorRendering: true,
+      });
       return mermaid.render(id, chart.replaceAll('\\n', '\n')).catch((error: unknown) => {
         console.error('Mermaid diagram failed to render', error);
         return null;

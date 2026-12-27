@@ -23,22 +23,6 @@
     "width": 1440,
     "height": 900
   },
-  "admin-audit.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "admin-dashboard.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "admin-orders.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "admin-roles.webp": {
-    "width": 1280,
-    "height": 720
-  },
   "admin-screen-access.webp": {
     "width": 1265,
     "height": 712
@@ -191,41 +175,13 @@
     "width": 1280,
     "height": 720
   },
-  "admin-tenants.webp": {
-    "width": 1280,
-    "height": 720
-  },
-  "admin-webhooks.webp": {
-    "width": 1280,
-    "height": 720
-  },
-  "customer-account-overview.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "customer-account.webp": {
-    "width": 304,
-    "height": 383
-  },
-  "customer-gift-cards.webp": {
-    "width": 1265,
-    "height": 712
-  },
   "customer-home.webp": {
     "width": 304,
     "height": 383
   },
-  "customer-invoice-detail.webp": {
-    "width": 1265,
-    "height": 712
-  },
   "customer-invoices.webp": {
     "width": 304,
     "height": 383
-  },
-  "customer-loyalty.webp": {
-    "width": 1265,
-    "height": 712
   },
   "customer-screen-access.webp": {
     "width": 1265,
@@ -339,31 +295,7 @@
     "width": 1265,
     "height": 712
   },
-  "customer-wallet.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "customer-wishlist.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "tenant-attributes.webp": {
-    "width": 1280,
-    "height": 720
-  },
-  "tenant-coupons.webp": {
-    "width": 1265,
-    "height": 712
-  },
   "tenant-dashboard-ar.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "tenant-dashboard.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "tenant-pricing.webp": {
     "width": 1265,
     "height": 712
   },
@@ -371,23 +303,11 @@
     "width": 1265,
     "height": 712
   },
-  "tenant-products.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "tenant-promotions.webp": {
-    "width": 1280,
-    "height": 720
-  },
   "tenant-return-detail.webp": {
     "width": 1265,
     "height": 712
   },
   "tenant-return-handling.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "tenant-returns.webp": {
     "width": 1265,
     "height": 712
   },
@@ -579,14 +499,6 @@
     "width": 1280,
     "height": 720
   },
-  "vendor-dashboard.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "vendor-profile.webp": {
-    "width": 1265,
-    "height": 712
-  },
   "vendor-screen-access.webp": {
     "width": 1265,
     "height": 712
@@ -672,18 +584,6 @@
     "height": 712
   },
   "vendor-screen-vendors.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "vendor-settings.webp": {
-    "width": 1265,
-    "height": 712
-  },
-  "vendor-staff.webp": {
-    "width": 1265,
-    "height": 500
-  },
-  "vendor-workspace-terms.webp": {
     "width": 1265,
     "height": 712
   },

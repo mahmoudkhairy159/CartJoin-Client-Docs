@@ -21,6 +21,11 @@ for(const feature of coverage){
   if(!fs.readFileSync(p,'utf8').includes(`tour="${feature.tour}"`))errors.push(`Missing contextual tour: ${lang}/${feature.feature}`);
  }
 }
+// Also check standalone MDX media and nested screenshot directories, outside tour manifests.
+const screenshotRoot = path.join(root, 'public/screenshots');
+for (const name of Object.keys(sizes)) {
+  if (!fs.existsSync(path.join(screenshotRoot, name))) errors.push('Stale screenshot dimensions: ' + name);
+}
 let diagramCount=0;
 for(const file of files){
  const relative=path.relative(dir,file).replaceAll('\\','/'), slug=relative.replace(/\.mdx$/,''), text=fs.readFileSync(file,'utf8');
@@ -34,6 +39,10 @@ for(const file of files){
  }
  for(const img of text.matchAll(/<(?:img|SystemScreenshot)\s+src="([^"]+)"/g)){
    if(img[1].startsWith('/docs/')&&!fs.existsSync(path.join(root,'public',img[1].slice(6))))errors.push(`Missing JSX image ${img[1]} on ${slug}`);
+ }
+ for (const [, name] of text.matchAll(/(?:src|poster)="\/docs\/((?:screenshots|videos)\/[^"]+)"/g)) {
+   const media = path.join(root, 'public', name);
+   if (!fs.existsSync(media) || fs.statSync(media).size === 0) errors.push('Missing media ' + name + ' on ' + slug);
  }
  for(const tour of text.matchAll(/<SystemTour\s+tour="([^"]+)"/g))if(!tours[tour[1]])errors.push(`Unknown tour ${tour[1]} on ${slug}`);
  for(const m of text.matchAll(/(!?)\[[^\]]*\]\(([^)]+)\)/g)){
@@ -114,6 +123,17 @@ const old=/(MENT ARP|Plakment|10\.22\.3\.81|agency-erp|SUPER_ADMIN|BUSINESS_DEVE
 for(const file of [...files,...walk(path.join(root,'app')),...walk(path.join(root,'lib')),...walk(path.join(root,'components'))].filter(p=>/\.(tsx?|css|mdx)$/.test(p)))if(old.test(fs.readFileSync(file,'utf8')))errors.push(`ERP residue in ${file}`);
 // Keep the repository overview in sync with the same sources CI validates.
 const guideCount = [...pages].filter(slug => slug.startsWith('en/features/') && !slug.endsWith('/index')).length;
+const topics = JSON.parse(fs.readFileSync('content/guide-topics.json', 'utf8'));
+const featureIds = topics.flatMap(topic => topic.features);
+if (new Set(featureIds).size !== featureIds.length) errors.push('A capability appears in multiple topics.');
+for (const lang of ['en', 'ar']) {
+  const prefix = lang + '/features/';
+  const guides = new Set([...pages].filter(slug => slug.startsWith(prefix) && slug !== prefix + 'index'));
+  for (const id of featureIds) {
+    if (!guides.delete(prefix + id)) errors.push('Unknown topic entry ' + prefix + id);
+  }
+  for (const slug of guides) errors.push('Feature missing from the library: ' + slug);
+}
 const videos = walk(path.join(root, 'public/videos')).filter(file => file.endsWith('.mp4')).length;
 const summary = [
   '<!-- coverage:start -->',

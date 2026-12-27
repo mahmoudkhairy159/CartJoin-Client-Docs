@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/guide-link';
 import { usePathname } from 'next/navigation';
 import { guideLanguage } from '@/lib/guide-language';
 

@@ -10,7 +10,10 @@
       "tenants",
       "vendors",
       "vendor-profile",
-      "customers"
+      "customers",
+      "global-customer-account",
+      "merchant-onboarding",
+      "subscriptions"
     ]
   },
   {
@@ -45,7 +48,9 @@
       "returns",
       "shipping",
       "packing",
-      "shipping-providers"
+      "shipping-providers",
+      "order-operations",
+      "cross-store-purchases"
     ]
   },
   {
@@ -59,7 +64,9 @@
       "flash-sales",
       "gift-cards",
       "loyalty",
-      "wallet"
+      "wallet",
+      "cart-recovery",
+      "marketing-consent"
     ]
   },
   {
@@ -83,7 +90,9 @@
       "banners",
       "storefront",
       "seo",
-      "reviews"
+      "reviews",
+      "global-discovery",
+      "review-reminders"
     ]
   },
   {
@@ -99,7 +108,10 @@
       "merchant-lifecycle",
       "audit",
       "webhooks",
-      "settings"
+      "settings",
+      "marketplace-operations",
+      "shopping-funnel",
+      "customer-cohorts"
     ]
   }
 ]

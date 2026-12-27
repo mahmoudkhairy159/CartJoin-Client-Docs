@@ -1,6 +1,6 @@
 """Attach reviewed dashboard captures and bilingual screen-reading explanations."""
 from pathlib import Path
-import json,re,shutil
+import json,re
 from PIL import Image
 R=Path(__file__).resolve().parents[1]
 captures=json.loads((R/'evidence/feature-captures.json').read_text(encoding='utf-8'))
@@ -109,20 +109,8 @@ for feature,(title,artitle,en,ar) in copy.items():
   p.write_text(s,encoding='utf-8')
 (R/'content/system-tours.json').write_text(json.dumps(tours,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (R/'evidence/visual-coverage.json').write_text(json.dumps(coverage,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-# Refresh earlier shared screenshot filenames from current equivalent screens.
-for old,new in {'admin-dashboard.webp':'admin-screen-dashboards.webp','admin-orders.webp':'admin-screen-orders.webp','tenant-dashboard.webp':'tenant-screen-dashboards.webp','tenant-products.webp':'tenant-screen-products.webp','vendor-dashboard.webp':'vendor-screen-dashboards.webp','customer-account-overview.webp':'customer-screen-dashboards.webp','customer-invoice-detail.webp':'customer-screen-invoices.webp'}.items():
- shutil.copyfile(R/'public/screenshots'/new,R/'public/screenshots'/old)
 sizes={}
-for p in sorted((R/'public/screenshots').glob('*.webp')):
- with Image.open(p) as i:sizes[p.name]=dict(width=i.width,height=i.height)
+for p in sorted((R/'public/screenshots').rglob('*.webp')):
+ with Image.open(p) as i:sizes[p.relative_to(R/'public/screenshots').as_posix()]=dict(width=i.width,height=i.height)
 (R/'content/screenshot-sizes.json').write_text(json.dumps(sizes,indent=2)+'\n',encoding='utf-8')
 print(f'Attached {len(coverage)} bilingual feature tours from {len(captures)} reviewed captures.')
-library=[]
-for entry in coverage:
- item=dict(id=entry['feature'],roles=[role.upper() for role in entry['roles']],screens=len(entry['screens']),title={},description={})
- for lang in ['en','ar']:
-  text=(R/'content/docs'/lang/'features'/(entry['feature']+'.mdx')).read_text(encoding='utf-8')
-  for field in ['title','description']:
-   item[field][lang]=json.loads(re.search(r'^'+field+r': (.+)$',text,re.M).group(1))
- library.append(item)
-(R/'content/feature-library.json').write_text(json.dumps(library,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

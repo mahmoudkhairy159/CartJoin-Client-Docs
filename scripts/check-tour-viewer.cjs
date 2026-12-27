@@ -22,6 +22,39 @@ async function checkStep(dialog, number) {
 }
 
 for (const lang of ['en', 'ar']) {
+  test(lang + ' only loads a tour video after expanding it', async t => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    t.after(() => page.close());
+    const media = [];
+    page.on('request', request => {
+      if (new URL(request.url()).pathname.startsWith('/docs/videos/')) media.push(request.url());
+    });
+    await page.goto(origin + '/docs/' + lang + '/learn', { waitUntil: 'networkidle' });
+    assert.deepEqual(media, []);
+    const disclosure = page.locator('.tour-video').first();
+    const summary = disclosure.locator(':scope > summary');
+    await summary.press('Enter');
+    const player = disclosure.locator('video');
+    await player.waitFor();
+    assert.equal(await page.locator('video').count(), 1);
+    assert.equal(await player.locator('track[default]').getAttribute('srclang'), lang);
+    await player.evaluate(video => video.play());
+    await page.waitForFunction(() => document.querySelector('.tour-video video')?.currentTime > 0);
+    await summary.press('Enter');
+    await page.waitForFunction(() => document.querySelector('.tour-video video')?.paused);
+    assert.equal(await disclosure.evaluate(node => node.open), false);
+  });
+
+  test(lang + ' loads the payment diagram on approach', async t => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    t.after(() => page.close());
+    await page.goto(origin + '/docs/' + lang + '/features/payments', { waitUntil: 'networkidle' });
+    const diagram = page.locator('.guide-mermaid-frame').first();
+    assert.equal(await diagram.locator('svg').count(), 0);
+    await diagram.scrollIntoViewIfNeeded();
+    await diagram.locator('.guide-mermaid svg').waitFor();
+  });
+
   for (const [width, height, reducedMotion] of [[320, 568, 'no-preference'], [768, 400, 'reduce']]) {
     test(`${lang} checkout tour at ${width}×${height}`, async t => {
       const page = await browser.newPage({ viewport: { width, height }, reducedMotion });

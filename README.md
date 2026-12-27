@@ -40,7 +40,7 @@ Follow the [order split](content/docs/en/features/orders.mdx), [invoice](content
 
 <!-- coverage:start -->
 - **260 MDX pages** across English and Arabic, including 59 capability guides per language.
-- **108 interactive tours**, 168 video files and 60 Mermaid diagram blocks.
+- **108 interactive tours**, 162 video files and 60 Mermaid diagram blocks.
 <!-- coverage:end -->
 
 The page total includes role handbooks, indexes, source evidence and planning material. The [roadmap](content/docs/en/roadmap/index.mdx) distinguishes plans from released functionality.
@@ -106,6 +106,8 @@ The [guide workflow](.github/workflows/guides.yml) runs `node scripts/check-docs
 
 After adding or removing guides, videos, tours or diagrams, run `node scripts/check-docs.mjs --write-summary` to refresh the coverage figures above.
 
+The library includes every capability once. Add new IDs to `content/guide-topics.json` and keep the two MDX frontmatters aligned. The content check flags missing or duplicate entries. The server selects only the current page’s localized tour steps and screenshot dimensions. Opening a video disclosure loads its poster and captions. Diagrams render as they approach the viewport.
+
 The build includes screenshots, videos, captions and Next.js static assets in `.next/standalone`. Deploy this complete directory and start its server. For example, from the repository root in PowerShell:
 
 ```powershell
@@ -124,7 +126,7 @@ Generate media before starting the production server so its asset inventory incl
 | `content/docs/en/` | English MDX guides |
 | `content/docs/ar/` | Arabic MDX guides |
 | `content/system-tours.json` | Bilingual tour steps, explanations and media settings |
-| `content/feature-library.json` | Capability summaries and audience mapping |
+| `content/guide-topics.json` | Capability groups. Titles, descriptions and audiences come from the localized MDX frontmatter. |
 | `public/screenshots/` | Dashboard screenshots used in the guides |
 | `public/videos/` | MP4 tours, posters and WebVTT captions |
 | `scripts/` | Content checks, source extraction and video generation |

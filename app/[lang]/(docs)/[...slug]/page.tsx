@@ -52,7 +52,7 @@ export default async function Page(props: PageProps<'/[lang]/[...slug]'>) {
         <MDX
           components={getMDXComponents({
             a: createRelativeLink(source, page),
-          })}
+          }, arabic ? 'ar' : 'en')}
         />
       </DocsBody>
     </DocsPage>

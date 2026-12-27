@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/guide-link';
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { RoleCardLink } from '@/components/role-picker';
 import { DashboardPreview } from '@/components/dashboard-preview';

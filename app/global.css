@@ -199,6 +199,8 @@ code, kbd, pre, samp { font-family: var(--cj-font-mono); }
 .guide-page-pagination .flex-row-reverse { justify-content: flex-end; }
 
 .guide-language-switch { display: inline-grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cj-space-1); inline-size: 100%; max-inline-size: 224px; }
+:root[lang='en'] .guide-language-switch [lang='ar'],
+:root[lang='en'] .hero-actions [lang='ar'] { font-family: system-ui, sans-serif; }
 #nd-home-layout #nd-nav .guide-language-switch { inline-size: 176px; }
 .guide-sidebar-controls { display: grid; gap: var(--cj-space-4); }
 

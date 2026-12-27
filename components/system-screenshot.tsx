@@ -4,16 +4,14 @@ import { Dialog } from '@base-ui/react/dialog';
 import { Icon } from '@/components/icon';
 import { AppImage } from '@/components/app-image';
 import { ScreenshotDialog } from '@/components/screenshot-dialog';
-import { usePathname } from 'next/navigation';
-import { guideLanguage } from '@/lib/guide-language';
-import screenshotSizes from '@/content/screenshot-sizes.json';
+import type { GuideLanguage } from '@/lib/guide-language';
 
-const sizes: Record<string, { width: number; height: number }> = screenshotSizes;
+export type SystemScreenshotProps = { src: string; alt: string };
 
-export function SystemScreenshot({ src, alt }: { src: string; alt: string }) {
-  const lang = guideLanguage(usePathname());
+export function SystemScreenshot({ src, alt, lang, dimensions }: SystemScreenshotProps & {
+  lang: GuideLanguage; dimensions?: { width: number; height: number };
+}) {
   const arabic = lang === 'ar';
-  const dimensions = sizes[src.split('/').at(-1) ?? ''];
   return (
     <Dialog.Root>
       <figure className="system-screenshot not-prose">

@@ -11,7 +11,7 @@
     "video": true,
     "steps": [
       {
-        "image": "admin-dashboard.webp",
+        "image": "admin-screen-dashboards.webp",
         "focus": [
           71,
           2,
@@ -29,7 +29,7 @@
         "guide": "business"
       },
       {
-        "image": "admin-dashboard.webp",
+        "image": "admin-screen-dashboards.webp",
         "focus": [
           68,
           17,
@@ -47,7 +47,7 @@
         "guide": "features/dashboards"
       },
       {
-        "image": "admin-orders.webp",
+        "image": "admin-screen-orders.webp",
         "focus": [
           41,
           43,
@@ -65,7 +65,7 @@
         "guide": "features/orders"
       },
       {
-        "image": "admin-dashboard.webp",
+        "image": "admin-screen-dashboards.webp",
         "focus": [
           1,
           54,
@@ -96,7 +96,7 @@
     "video": true,
     "steps": [
       {
-        "image": "tenant-dashboard.webp",
+        "image": "tenant-screen-dashboards.webp",
         "focus": [
           58,
           2,
@@ -114,7 +114,7 @@
         "guide": "features/tenants"
       },
       {
-        "image": "tenant-dashboard.webp",
+        "image": "tenant-screen-dashboards.webp",
         "focus": [
           21,
           31,
@@ -132,7 +132,7 @@
         "guide": "features/products"
       },
       {
-        "image": "tenant-dashboard.webp",
+        "image": "tenant-screen-dashboards.webp",
         "focus": [
           40,
           48,
@@ -150,7 +150,7 @@
         "guide": "features/orders"
       },
       {
-        "image": "tenant-dashboard.webp",
+        "image": "tenant-screen-dashboards.webp",
         "focus": [
           1,
           79,
@@ -181,7 +181,7 @@
     "video": true,
     "steps": [
       {
-        "image": "vendor-dashboard.webp",
+        "image": "vendor-screen-dashboards.webp",
         "focus": [
           60,
           2,
@@ -199,7 +199,7 @@
         "guide": "features/vendors"
       },
       {
-        "image": "vendor-dashboard.webp",
+        "image": "vendor-screen-dashboards.webp",
         "focus": [
           1,
           27,
@@ -217,7 +217,7 @@
         "guide": "features/products"
       },
       {
-        "image": "vendor-dashboard.webp",
+        "image": "vendor-screen-dashboards.webp",
         "focus": [
           40,
           34,
@@ -235,7 +235,7 @@
         "guide": "features/orders"
       },
       {
-        "image": "vendor-dashboard.webp",
+        "image": "vendor-screen-dashboards.webp",
         "focus": [
           1,
           51,
@@ -266,7 +266,7 @@
     "video": true,
     "steps": [
       {
-        "image": "customer-account-overview.webp",
+        "image": "customer-screen-dashboards.webp",
         "focus": [
           3,
           39,
@@ -284,7 +284,7 @@
         "guide": "roles/customer"
       },
       {
-        "image": "customer-invoice-detail.webp",
+        "image": "customer-screen-invoices.webp",
         "focus": [
           28,
           24,
@@ -302,7 +302,7 @@
         "guide": "features/invoices"
       },
       {
-        "image": "customer-invoice-detail.webp",
+        "image": "customer-screen-invoices.webp",
         "focus": [
           28,
           43,
@@ -320,7 +320,7 @@
         "guide": "features/payments"
       },
       {
-        "image": "customer-invoice-detail.webp",
+        "image": "customer-screen-invoices.webp",
         "focus": [
           28,
           69,
@@ -351,7 +351,7 @@
     "video": true,
     "steps": [
       {
-        "image": "admin-orders.webp",
+        "image": "admin-screen-orders.webp",
         "focus": [
           47,
           30,
@@ -369,7 +369,7 @@
         "guide": "features/orders"
       },
       {
-        "image": "admin-orders.webp",
+        "image": "admin-screen-orders.webp",
         "focus": [
           27,
           43,
@@ -387,7 +387,7 @@
         "guide": "features/invoices"
       },
       {
-        "image": "admin-orders.webp",
+        "image": "admin-screen-orders.webp",
         "focus": [
           53,
           43,
@@ -418,7 +418,7 @@
     "video": true,
     "steps": [
       {
-        "image": "tenant-products.webp",
+        "image": "tenant-screen-products.webp",
         "focus": [
           32,
           33,
@@ -570,7 +570,7 @@
     "video": true,
     "steps": [
       {
-        "image": "tenant-returns.webp",
+        "image": "tenant-screen-returns.webp",
         "focus": [
           23,
           46,
@@ -588,7 +588,7 @@
         "guide": "features/returns"
       },
       {
-        "image": "tenant-returns.webp",
+        "image": "tenant-screen-returns.webp",
         "focus": [
           23,
           56,

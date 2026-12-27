@@ -1,5 +1,6 @@
 'use client';
 
+import GuideLink from './guide-link';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { usePathname } from 'next/navigation';
 import { lazy, useEffect } from 'react';
@@ -17,6 +18,7 @@ export function GuideProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <RootProvider
+      components={{ Link: GuideLink }}
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
       i18n={{ locale: lang, translations: lang === 'ar' ? arabicInterface : englishInterface }}
       search={{ SearchDialog: GuideSearchDialog }}

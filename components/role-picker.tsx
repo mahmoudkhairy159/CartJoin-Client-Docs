@@ -2,7 +2,7 @@
 
 import { Select } from '@base-ui/react/select';
 import { Icon } from '@/components/icon';
-import Link from 'next/link';
+import Link from '@/components/guide-link';
 import { usePathname } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { focusRing, isRoleCode, roleName, roles, type RoleCode } from '@/lib/roles';
